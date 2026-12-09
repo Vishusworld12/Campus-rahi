@@ -1,0 +1,107 @@
+export type InstitutionType = "Private University" | "Private College" | "Deemed University";
+
+export type Stream =
+  | "engineering"
+  | "management"
+  | "medical"
+  | "nursing"
+  | "pharmacy"
+  | "law"
+  | "agriculture"
+  | "science"
+  | "arts"
+  | "commerce"
+  | "computer-applications"
+  | "design"
+  | "education"
+  | "architecture"
+  | "hotel-management"
+  | "diploma";
+
+export type SourceTag = "official" | "aggregator";
+
+export type ProgrammeLevel = "UG" | "PG" | "Diploma" | "Integrated" | "PhD" | "Certificate";
+
+export interface Stat {
+  label: string;
+  value: string;
+  source: SourceTag;
+  note?: string;
+}
+
+export interface Branch {
+  slug: string;
+  name: string;
+  note?: string;
+}
+
+/** One academic programme as offered by ONE institution (fees/branches differ per institution). */
+export interface Programme {
+  slug: string;
+  name: string;
+  level: ProgrammeLevel;
+  stream: Stream;
+  school?: string; // academic school/department as officially named
+  duration?: string;
+  semesters?: number;
+  mode?: string; // e.g. "Full-time on campus"
+  eligibility?: string;
+  entrance?: string;
+  intake?: string; // approved intake/seats where published
+  annualFee?: string;
+  totalFee?: string;
+  feeSource?: SourceTag;
+  feeNote?: string;
+  branches: Branch[]; // ONLY branches this institution officially lists
+  careers?: string[];
+  lateralEntry?: boolean;
+  note?: string;
+  sourceUrl?: string;
+}
+
+export interface College {
+  slug: string;
+  name: string;
+  shortName: string;
+  city: string;
+  district: string;
+  type: InstitutionType;
+  kind: "university" | "institute" | "college";
+  /** Private ownership as verified (trust/society/company). */
+  ownership?: string;
+  affiliation?: string; // for private colleges affiliated to a university
+  established?: string;
+  establishedNote?: string;
+  overview: string;
+  approvals: string[];
+  approvalsNote?: string;
+  naac?: string;
+  nirf?: string;
+  website: string;
+  galleryUrl?: string;
+  socials: Partial<Record<"instagram" | "facebook" | "linkedin" | "youtube" | "x", string>>;
+  streams: Stream[];
+  feesNote?: string;
+  placements: {
+    stats: Stat[];
+    recruiters: string[];
+    note?: string;
+  };
+  hostel: { available: boolean; detail?: string; fees?: string };
+  facilities: string[];
+  campusLife?: string[];
+  admissionProcess?: string[];
+  scholarships?: string[];
+  featured?: boolean; // paid/partner promoted placement — always labelled in the UI
+  lastVerified: string;
+  dataGaps?: string[];
+  /** Completeness/verification report, shown honestly in the UI. */
+  verification?: {
+    identity: boolean;
+    privateOwnership: boolean;
+    programmesComplete: boolean; // all official programmes researched & published
+    feesVerified: "full" | "partial" | "none";
+    placementsVerified: "full" | "partial" | "none";
+    photosAuthorised: boolean;
+  };
+}

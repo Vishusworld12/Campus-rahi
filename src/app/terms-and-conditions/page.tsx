@@ -1,0 +1,72 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Terms & Disclaimer",
+  description: "Terms of use and disclaimer for CampusRaahi — an independent education discovery platform for Uttarakhand.",
+  alternates: { canonical: "/terms-and-conditions" },
+};
+
+const H = ({ children }: { children: React.ReactNode }) => (
+  <h2 className="mt-8 font-heading text-lg font-extrabold text-navy">{children}</h2>
+);
+
+export default function TermsPage() {
+  return (
+    <div className="mx-auto max-w-3xl px-5 py-10 text-sm leading-relaxed text-ink/85">
+      <nav className="text-xs text-muted" aria-label="Breadcrumb">
+        <Link href="/" className="hover:underline">Home</Link> / Terms &amp; Disclaimer
+      </nav>
+      <h1 className="mt-2 font-heading text-3xl font-extrabold text-navy">Terms &amp; Disclaimer</h1>
+      <p className="mt-1 text-xs text-muted">Last updated: {SITE.lastVerified}</p>
+
+      <H>Who we are</H>
+      <p>
+        {SITE.name} ({SITE.domain.replace("https://", "")}) is an independent education discovery
+        platform for Uttarakhand, with admission support provided by {SITE.consultant.name}. We are
+        <b> not</b> the official website of any university or college and are not affiliated with any
+        government body.
+      </p>
+
+      <H>Information accuracy</H>
+      <p>
+        College information is researched from official institutional websites, official social
+        media, NIRF and regulatory sources, and carries a last-verified date. Details change every
+        academic cycle — always confirm final fees, eligibility, seats, recognition and deadlines
+        with the official admission office. {SITE.name} is not liable for decisions made solely on
+        the basis of information on this site. Figures that institutions self-report (placement
+        percentages, packages, accreditation claims) are labelled as such.
+      </p>
+
+      <H>Featured / promoted listings</H>
+      <p>
+        Listings marked &quot;Featured&quot; or &quot;Promoted&quot; (currently Shivalik University, Dehradun) are paid
+        or partnered placements. The label is always displayed, promotion never alters factual
+        content, and we make no academic ranking claims on behalf of any promoted institution.
+      </p>
+
+      <H>Intellectual property & photography</H>
+      <p>
+        All college names, logos, photographs and trademarks belong to their respective
+        institutions. We publish campus photographs only with authorisation; until then we link to
+        official galleries and social channels. The CampusRaahi name, logo and original content
+        belong to CampusRaahi.
+      </p>
+
+      <H>Acceptable use & our promises</H>
+      <p>
+        Don&apos;t submit false enquiry details or scrape content for misleading republication. In
+        return: counselling is free for students, we never ask students to pay CampusRaahi for
+        admission, we run no calling campaigns (text-only WhatsApp, started by you), and we never
+        use fake statistics, fabricated reviews, guaranteed-admission claims or false urgency.
+      </p>
+
+      <H>Contact</H>
+      <p>
+        Questions or corrections: WhatsApp +91 99057 53056 (text only), or see the{" "}
+        <Link href="/about" className="font-semibold text-navy underline">About page</Link>.
+      </p>
+    </div>
+  );
+}
