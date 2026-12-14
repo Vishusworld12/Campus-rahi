@@ -4,6 +4,9 @@ import { COURSES } from "@/data/courses";
 import { getProgrammes } from "@/data/programmes";
 import { SITE } from "@/lib/site";
 
+// Required by output: "export" — this metadata route is generated at build time.
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const base = SITE.domain;

@@ -82,6 +82,10 @@ public/images/  brand assets
 /privacy-policy, /terms-and-conditions, /disclaimer
 ```
 
+## Deploying
+
+Built as a static export and served from Cloudflare Pages. Domain, hosting and DNS steps are in [DEPLOY.md](DEPLOY.md).
+
 ## Known gaps
 
 Tracked honestly rather than hidden — see each institution's `dataGaps` and `verification` fields:

@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
  * SVG recreation of the approved CampusRaahi logo:
  * graduation cap + mountain peaks + curved green journey path,
  * lowercase wordmark with "raahi." in brand lime, tagline beneath.
- * Raster reference lives at /public/images/brand-reference.png.
+ * Raster reference lives at /design/brand-reference.png (not served).
  */
 export function LogoIcon({ className = "h-9 w-auto" }: { className?: string }) {
   return (

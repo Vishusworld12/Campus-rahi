@@ -8,7 +8,7 @@ export const SITE = {
   consultant: {
     name: "Vishwajeet Singh",
     role: "Admission Support",
-    photo: "/images/consultant.png",
+    photo: "/images/consultant.jpg",
   },
   whatsapp: "919905753056",
   lastVerified: "9 December 2026",

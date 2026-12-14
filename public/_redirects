@@ -1,0 +1,5 @@
+# Read by Cloudflare Pages. These replace next.config.ts redirects(),
+# which does not run under output: "export".
+/finder   /college-finder         301
+/privacy  /privacy-policy         301
+/terms    /terms-and-conditions   301
