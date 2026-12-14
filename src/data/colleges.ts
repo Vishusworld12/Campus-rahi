@@ -34,6 +34,14 @@ export const COLLEGES: College[] = [
       "Accreditation claims are as stated by the university; CampusRaahi has not independently verified them against the NAAC/UGC databases.",
     naac: "A+ (university-stated)",
     website: "https://sudoon.ac.in/",
+    photo: {
+      src: "/images/colleges/shivalik-university.jpg",
+      alt: "Palm-lined avenue through the Shivalik campus, Shimla Road, Dehradun",
+      credit: "Shivalik College of Engineering Dehradun / CC BY-SA 4.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Shivalik-College-Outdoor-Campus-Route.jpg",
+      licence: "CC BY-SA 4.0",
+      sourcePage: "https://commons.wikimedia.org/wiki/File:Shivalik-College-Outdoor-Campus-Route.jpg",
+    },
     socials: {
       instagram: "https://www.instagram.com/shivalikuniversitydehradun/",
       facebook: "https://www.facebook.com/shivalikuniversity/",
@@ -101,7 +109,7 @@ export const COLLEGES: College[] = [
       programmesComplete: true,
       feesVerified: "full",
       placementsVerified: "partial",
-      photosAuthorised: false,
+      photosAuthorised: true,
     },
   },
   {
@@ -255,6 +263,14 @@ export const COLLEGES: College[] = [
       "Integrated private campus in Roorkee — B.Tech (CSE/AI), management, computer applications, pharmacy and agriculture with an incubation centre.",
     approvals: ["UGC-recognised", "NAAC accredited (grade conflicts across sources — verify)"],
     website: "https://quantumuniversity.edu.in",
+    photo: {
+      src: "/images/colleges/quantum-university.jpg",
+      alt: "Quantum University campus buildings, Mandawar, Roorkee",
+      credit: "Photo: Quantum University (official website)",
+      creditUrl: "https://quantumuniversity.edu.in",
+      licence: "Institution website",
+      sourcePage: "https://quantumuniversity.edu.in",
+    },
     galleryUrl: "https://quantumuniversity.edu.in/picture-gallery",
     socials: {
       instagram: "https://www.instagram.com/QuantumUniversity",
@@ -407,6 +423,14 @@ export const COLLEGES: College[] = [
     approvals: ["UGC-recognised", "NMC-approved MBBS (150 seats, via NEET)", "NABH/NABL-accredited hospital & labs"],
     naac: "A+ (verify current cycle)",
     website: "https://srhu.edu.in",
+    photo: {
+      src: "/images/colleges/swami-rama-himalayan-university.jpg",
+      alt: "Academic block and lawns at Swami Rama Himalayan University, Jolly Grant",
+      credit: "Photo: Swami Rama Himalayan University (official website)",
+      creditUrl: "https://srhu.edu.in/campus-life/",
+      licence: "Institution website",
+      sourcePage: "https://srhu.edu.in/campus-life/",
+    },
     socials: {
       instagram: "https://www.instagram.com/srhusocial/",
       linkedin: "https://in.linkedin.com/school/s-r-h-u/",
@@ -442,6 +466,14 @@ export const COLLEGES: College[] = [
     approvals: ["AICTE (institution-stated)", "PCI (pharmacy)", "BCI (law)", "NAAC A+ (institution-stated)"],
     approvalsNote: "NAAC/NBA claims are as stated by the institution and not independently verified against regulator databases.",
     website: "https://tulas.edu.in/",
+    photo: {
+      src: "/images/colleges/tulas-university.jpg",
+      alt: "Aerial view of the Tulas University campus, Dehradun",
+      credit: "Photo: Tulas University (official website)",
+      creditUrl: "https://tulas.edu.in/infrastructure",
+      licence: "Institution website",
+      sourcePage: "https://tulas.edu.in/infrastructure",
+    },
     socials: {},
     streams: ["engineering", "computer-applications", "management", "commerce", "pharmacy", "law", "agriculture", "arts"],
     placements: {
@@ -481,6 +513,14 @@ export const COLLEGES: College[] = [
     approvals: ["AICTE-approved (per mandatory disclosure)", "NAAC A++ (institution-stated, unverified)"],
     approvalsNote: "The NAAC A++ claim is prominently stated by the institution but not verified against the NAAC database; one aggregator lists grade A.",
     website: "https://ritroorkee.com/",
+    photo: {
+      src: "/images/colleges/rit-roorkee.jpg",
+      alt: "The APJ Abdul Kalam block at Roorkee Institute of Technology",
+      credit: "Photo: Roorkee Institute of Technology (official website)",
+      creditUrl: "https://ritroorkee.com",
+      licence: "Institution website",
+      sourcePage: "https://ritroorkee.com",
+    },
     socials: {
       facebook: "https://www.facebook.com/roorkeerit",
       instagram: "https://www.instagram.com/ritroorkee2005",
@@ -517,6 +557,14 @@ export const COLLEGES: College[] = [
     approvals: ["PCI (pharmacy)", "BCI (law)", "Uttarakhand Nurses & Midwives Council (nursing)"],
     approvalsNote: "AICTE approval is implied by a mandatory-disclosure link but not verified; no NAAC grade found.",
     website: "https://grdedu.in/",
+    photo: {
+      src: "/images/colleges/grd-imt-dehradun.jpg",
+      alt: "Administrative block and lawns at GRD IMT, Dehradun",
+      credit: "Photo: GRD Institute of Management & Technology (official website)",
+      creditUrl: "https://grdedu.in",
+      licence: "Institution website",
+      sourcePage: "https://grdedu.in",
+    },
     socials: {
       facebook: "https://www.facebook.com/grduttarakhanduniversity",
       instagram: "https://www.instagram.com/grdimtofficial",
@@ -553,6 +601,14 @@ export const COLLEGES: College[] = [
     approvals: ["UGC-listed private university", "NMC (MBBS/MD/MS — logo-claimed)", "INC/PCI/ICAR (logo-claimed)"],
     approvalsNote: "Regulator approvals beyond the UGC listing are shown as logos on the official homepage and were not individually verified.",
     website: "https://www.sgrru.ac.in/",
+    photo: {
+      src: "/images/colleges/sgrr-university.jpg",
+      alt: "Main academic building at Shri Guru Ram Rai University, Dehradun",
+      credit: "Photo: Shri Guru Ram Rai University (official website)",
+      creditUrl: "https://www.sgrru.ac.in",
+      licence: "Institution website",
+      sourcePage: "https://www.sgrru.ac.in",
+    },
     socials: {
       facebook: "https://www.facebook.com/sgrruniversity/",
       instagram: "https://www.instagram.com/sgrruofficial/",
@@ -638,6 +694,14 @@ export const COLLEGES: College[] = [
     approvals: ["UGC 2(f) (notification 22-07-2005)", "BCI (law)", "NCTE (B.Ed)", "PCI (B.Pharm 2024-26)", "AIU & ACU member"],
     approvalsNote: "The site says 'accredited by NAAC' without publishing a grade; we therefore publish none.",
     website: "https://iudehradun.edu.in/",
+    photo: {
+      src: "/images/colleges/icfai-university-dehradun.jpg",
+      alt: "The ICFAI University Dehradun campus building and forecourt",
+      credit: "Photo: The ICFAI University, Dehradun (official website)",
+      creditUrl: "https://iudehradun.edu.in",
+      licence: "Institution website",
+      sourcePage: "https://iudehradun.edu.in",
+    },
     socials: {
       facebook: "https://www.facebook.com/IUDehradun.Official/",
       instagram: "https://www.instagram.com/iudehradun/",
@@ -674,6 +738,14 @@ export const COLLEGES: College[] = [
     approvals: ["UGC 2(f)", "BCI/PCI (logo-claimed)"],
     approvalsNote: "A NAAC accreditation phrase appears on the about page with no grade or certificate — treated as unverified; regulator logos beyond UGC were not individually verified.",
     website: "https://coeruniversity.ac.in",
+    photo: {
+      src: "/images/colleges/coer-university.jpg",
+      alt: "Aerial view of the COER University campus, Roorkee",
+      credit: "Photo: COER University (official website)",
+      creditUrl: "https://coeruniversity.ac.in",
+      licence: "Institution website",
+      sourcePage: "https://coeruniversity.ac.in",
+    },
     socials: {
       instagram: "https://www.instagram.com/coer.university",
       facebook: "https://www.facebook.com/Coerofficially/",
@@ -712,6 +784,14 @@ export const COLLEGES: College[] = [
     approvals: ["UGC 2(f) (claimed)", "NCTE (B.Ed, claimed)", "BCI (law, claimed)", "PCI (pharmacy, claimed)"],
     approvalsNote: "No AICTE claim found despite B.Tech/MBA offerings; NAAC/NBA not mentioned.",
     website: "https://www.jigyasauniversity.edu.in",
+    photo: {
+      src: "/images/colleges/jigyasa-university.jpg",
+      alt: "Entrance gate and academic block at Jigyasa University (formerly Himgiri Zee University), Dehradun",
+      credit: "Photo: Jigyasa University (official website)",
+      creditUrl: "https://www.jigyasauniversity.edu.in",
+      licence: "Institution website",
+      sourcePage: "https://www.jigyasauniversity.edu.in",
+    },
     socials: {
       facebook: "https://www.facebook.com/Jigyasauniversity",
       linkedin: "https://www.linkedin.com/school/jigyasa-university/",
@@ -750,6 +830,14 @@ export const COLLEGES: College[] = [
     approvals: ["UGC Section 22 (notification published)", "PCI (pharmacy)"],
     approvalsNote: "AICTE/IAP/ICAR/NCAHP claims on admission pages were not verified against regulator databases; NAAC/NBA not mentioned.",
     website: "https://sbsuniversity.edu.in",
+    photo: {
+      src: "/images/colleges/sbs-university.jpg",
+      alt: "Academic block and gardens at Sardar Bhagwan Singh University, Balawala, Dehradun",
+      credit: "Photo: Sardar Bhagwan Singh University (official website)",
+      creditUrl: "https://sbsuniversity.edu.in",
+      licence: "Institution website",
+      sourcePage: "https://sbsuniversity.edu.in",
+    },
     socials: {
       facebook: "https://www.facebook.com/SBSUNIVERSITY/",
       youtube: "https://www.youtube.com/user/sbspgi",
@@ -846,6 +934,14 @@ export const COLLEGES: College[] = [
     approvals: ["UGC-listed private state university"],
     approvalsNote: "A NAAC page exists with no grade displayed; PCI/INC/BCI are implied by the programme mix but not explicitly stated — treated as unverified.",
     website: "https://mhu.edu.in/",
+    photo: {
+      src: "/images/colleges/motherhood-university.jpg",
+      alt: "Motherhood University academic block, Bhagwanpur, Roorkee",
+      credit: "Photo: Motherhood University (official website)",
+      creditUrl: "https://mhu.edu.in",
+      licence: "Institution website",
+      sourcePage: "https://mhu.edu.in",
+    },
     socials: {
       instagram: "https://www.instagram.com/motherhooduniversity_",
       youtube: "https://www.youtube.com/@mhugyan6185",

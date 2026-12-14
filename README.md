@@ -19,7 +19,7 @@ These are enforced in the data layer, not just the copy:
 - **Private institutions only.** Government, central, state and Institute-of-National-Importance colleges are intentionally out of scope. Affiliation to a government university does *not* make a college government. Institutions whose status could not be verified stay unpublished.
 - **Official sources first.** Every figure carries an attribution tag — `official` (institution-published) or `aggregator` (portal-reported). Each record carries a last-verified date.
 - **Honest gaps.** Where a fee, a placement figure or a programme list could not be verified, the UI says so ("Fee information not yet verified") instead of guessing. Each institution has a `verification` block recording what is and is not confirmed.
-- **No fabricated media.** No stock photos, no AI images, no photographs borrowed from another campus. Unauthorised image slots show a labelled placeholder that links to the institution's own gallery.
+- **No fabricated media.** No stock photos, no AI images, no photographs borrowed from another campus — every image is checked against the institution it is captioned with. Images come from a free licence (CC0 / CC BY / CC BY-SA) or from the institution's own official website, and the source is credited on the image. Where neither exists, the slot shows a labelled placeholder linking to the institution's own gallery. See [IMAGE-CREDITS.md](IMAGE-CREDITS.md).
 - **Promoted listings are labelled.** Paid/partner placements are marked "Promoted" and never change the underlying facts or imply a ranking.
 - **No calling.** No phone numbers, no "Call Now", no callback requests — WhatsApp text only.
 - **No data retention.** The optional enquiry form keeps answers in React state for the length of the session, then hands them to a `wa.me` link the student clicks themselves. Nothing goes to a backend, database, CRM or analytics tool. Shortlist and compare store only non-personal course slugs in `localStorage`.
@@ -86,7 +86,7 @@ public/images/  brand assets
 
 Tracked honestly rather than hidden — see each institution's `dataGaps` and `verification` fields:
 
-- Campus photography is awaiting reuse authorisation from the institutions.
+- 19 of 23 institutions have a campus photograph; 4 have none we could verify (listed in [IMAGE-CREDITS.md](IMAGE-CREDITS.md)). Website-sourced images remain the institutions' copyright and are used with credit and a link back, pending written permission.
 - Several institutions publish no fee figures openly, or publish them only as images/PDFs.
 - NAAC grades claimed by some institutions are not verified against the NAAC database and are labelled as claims.
 - The nine hill districts have no publishable verified private institution yet; those pages show an honest empty state.

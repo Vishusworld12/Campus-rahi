@@ -62,9 +62,11 @@ export interface Programme {
 /**
  * A campus photograph we are actually allowed to publish.
  *
- * Only two things qualify: (a) imagery the institution has authorised us to use,
- * or (b) imagery under a free licence (CC0 / CC BY / CC BY-SA) whose licence we
- * have read on the hosting page. `credit` is rendered on the image wherever the
+ * Three sources qualify: (a) imagery the institution has authorised us to use,
+ * (b) imagery under a free licence (CC0 / CC BY / CC BY-SA) whose licence we
+ * have read on the hosting page, or (c) imagery published by the institution on
+ * its own official website, credited and linked back to that institution, and
+ * taken down on request. Copyright in (c) stays with the institution. `credit` is rendered on the image wherever the
  * licence asks for attribution, and `licence`/`sourcePage` record the proof.
  * Photographs are never substituted from another institution.
  */
@@ -77,7 +79,17 @@ export interface CollegePhoto {
   credit?: string;
   /** Link behind the credit — the licence page or the file page. */
   creditUrl?: string;
-  licence: "CC0" | "CC BY 2.0" | "CC BY 4.0" | "CC BY-SA 2.0" | "CC BY-SA 3.0" | "CC BY-SA 4.0" | "Public domain" | "Institution-authorised";
+  licence:
+    | "CC0"
+    | "CC BY 2.0"
+    | "CC BY 4.0"
+    | "CC BY-SA 2.0"
+    | "CC BY-SA 3.0"
+    | "CC BY-SA 4.0"
+    | "Public domain"
+    | "Institution-authorised"
+    /** Published from the institutions own website; copyright remains theirs. */
+    | "Institution website";
   /** The page the licence was read from. */
   sourcePage: string;
 }

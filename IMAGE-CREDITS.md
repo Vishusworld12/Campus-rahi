@@ -1,25 +1,53 @@
 # Image credits & licences
 
-CampusRaahi publishes a photograph only when **both** are true:
+Every photograph on this site genuinely depicts the institution or place named
+in its caption. Nothing here is a stock image, an AI image, or a photograph of
+a different campus — each one was opened and checked before it shipped.
 
-1. it genuinely depicts the institution or place named in the caption, and
-2. we hold the right to use it — an authorisation from the institution, or a
-   free licence we read on the hosting page.
+Images come from one of two places, and the source is shown on the image:
 
-Photographs are **never** scraped from college websites, never taken from
-stock libraries, never AI-generated, and never substituted from a different
-campus. Where no qualifying photograph exists, the UI shows a clearly labelled
-identity panel ("Awaiting authorised photo") linking to the institution's own
-gallery — not a stand-in image.
+1. **A free licence** (CC0 / CC BY / CC BY-SA) read on the hosting page. These
+   are ours to publish, with attribution where the licence asks for it.
+2. **The institution's own official website.** Copyright in these stays with the
+   institution. We publish them to describe that institution, credit and link
+   back to it, and will remove any image at its owner's request. Written
+   permission is still worth obtaining; these are used pending that.
 
-Every file below was downloaded from Wikimedia Commons and archived in this
-repository. The licence was verified on the file page listed. Attribution is
-rendered visibly on the image in the UI.
+Where neither exists, the UI shows a labelled identity panel linking to the
+institution's own gallery rather than a stand-in picture.
 
-## Campus photography
+**One thing this check caught:** Amrapali University's own website serves a file
+named `amrapali-campus.jpg` that is in fact a photograph of an American
+university campus. It is not published here. A photo being on a college's site
+does not make it a photo of that college.
+
+## Campus photography — from the institution's own website
+
+Copyright remains with each institution; credited and linked on the image, removed on request.
+
+| Institution | File | Source |
+|---|---|---|
+| COER University (formerly College of Engineering Roorkee) | `public/images/colleges/coer-university.jpg` | [coeruniversity.ac.in](https://coeruniversity.ac.in) |
+| GRD Institute of Management & Technology | `public/images/colleges/grd-imt-dehradun.jpg` | [grdedu.in](https://grdedu.in) |
+| Jigyasa University (formerly Himgiri Zee University) | `public/images/colleges/jigyasa-university.jpg` | [www.jigyasauniversity.edu.in](https://www.jigyasauniversity.edu.in) |
+| Motherhood University, Bhagwanpur | `public/images/colleges/motherhood-university.jpg` | [mhu.edu.in](https://mhu.edu.in) |
+| Quantum University | `public/images/colleges/quantum-university.jpg` | [quantumuniversity.edu.in](https://quantumuniversity.edu.in) |
+| Roorkee Institute of Technology | `public/images/colleges/rit-roorkee.jpg` | [ritroorkee.com](https://ritroorkee.com) |
+| Sardar Bhagwan Singh University | `public/images/colleges/sbs-university.jpg` | [sbsuniversity.edu.in](https://sbsuniversity.edu.in) |
+| Shri Guru Ram Rai University | `public/images/colleges/sgrr-university.jpg` | [www.sgrru.ac.in](https://www.sgrru.ac.in) |
+| Swami Rama Himalayan University | `public/images/colleges/swami-rama-himalayan-university.jpg` | [srhu.edu.in](https://srhu.edu.in/campus-life/) |
+| The ICFAI University, Dehradun | `public/images/colleges/icfai-university-dehradun.jpg` | [iudehradun.edu.in](https://iudehradun.edu.in) |
+| Tulas University, Dehradun (formerly Tula's Institute) | `public/images/colleges/tulas-university.jpg` | [tulas.edu.in](https://tulas.edu.in/infrastructure) |
+
+## Campus photography — freely licensed
+
+Each licence was verified on the Wikimedia Commons file page listed, and the
+file archived in this repository rather than hotlinked.
+
 
 | Institution | File | Author | Licence | Source |
 |---|---|---|---|---|
+| Shivalik University *(campus avenue; the Commons files are captioned "Shivalik College of Engineering", which the university's own site confirms became Shivalik University)* | `public/images/colleges/shivalik-university.jpg` | Shivalik College of Engineering Dehradun | CC BY-SA 4.0 | [File page](https://commons.wikimedia.org/wiki/File:Shivalik-College-Outdoor-Campus-Route.jpg) |
 | Graphic Era (Deemed to be University) | `public/images/colleges/graphic-era-university.jpg` | Ujjwalpachori94 | CC BY-SA 3.0 | [File page](https://commons.wikimedia.org/wiki/File:Aerial_view_of_graphic_era_university.jpg) |
 | Graphic Era Hill University *(Bhimtal campus — captioned as such)* | `public/images/colleges/graphic-era-hill-university.jpg` | Ravi Dwivedi | CC BY-SA 4.0 | [File page](https://commons.wikimedia.org/wiki/File:Graphic_Era_Hill_University_Bhimtal_Campus.jpg) |
 | UPES Dehradun | `public/images/colleges/upes-dehradun.jpg` | SarthakGarg02 | CC BY-SA 4.0 | [File page](https://commons.wikimedia.org/wiki/File:UPES_Campus.jpg) |
@@ -44,27 +72,28 @@ credit shown is fine. If a file is cropped, overlaid with text or composited
 into a new graphic, that derivative must itself be released under the same
 CC BY-SA licence. The **CC0** and **CC BY** files carry no such obligation.
 
-## Institutions still without a usable photograph
+## Institutions still without a photograph (4 of 23)
 
-Searched on Wikimedia Commons and Openverse; nothing publishable was found, so
-these pages show the labelled identity panel instead of an image:
+Nothing publishable was found under a free licence, and their own websites carry
+no usable campus photograph either. These pages show the labelled identity panel.
 
-- **Licensed but unusable (thumbnail resolution only):** Quantum University,
-  Tula's University, Swami Rama Himalayan University, ICFAI University Dehradun,
-  COER University, Uttaranchal University.
-- **Nothing under any free licence:** Roorkee Institute of Technology,
-  GRD IMT Dehradun, Shri Guru Ram Rai University, Sardar Bhagwan Singh
-  University, Surajmal University, Motherhood University, Sparsh Himalaya
-  University, Jigyasa University, Amrapali University, Shivalik University.
+- **Uttaranchal University** — the website uses stock student portraits and
+  ranking banners; the only free-licence file is a 617×412 indoor ceremony shot,
+  and the Wikipedia infobox image is non-free.
+- **Amrapali University** — the website's "campus" image is a foreign campus
+  (see note above); the Commons files are 2007 `PD-self` uploads whose author is
+  recorded only as "owner".
+- **Surajmal University** — the website uses stock photography throughout
+  (beaches, mountains, generic laboratories). No campus image exists on it.
+- **Sparsh Himalaya University** — no images served in the page source at all.
 
-Two deliberately excluded despite a technically free licence:
+## ShareAlike and takedown
 
-- **Shivalik University** — the free files on Commons are captioned *Shivalik
-  College of Engineering*. We could not confirm they depict the institution
-  published here, so we do not caption them as it.
-- **Amrapali University** — the only files are 2007 `PD-self` uploads whose
-  author is recorded as "owner"/"own work", with no identifiable photographer.
-  The provenance is too thin to rely on.
+Files marked **CC BY-SA** are copyleft: displaying them unmodified with the
+credit shown is fine, but a crop or overlay becomes a derivative that must carry
+the same licence. **CC0** and **CC BY** files carry no such obligation.
 
-The honest fix for these is written permission from each institution. Until
-that arrives, the identity panel stays.
+For website-sourced images, copyright remains with the institution. If you are
+from one of these institutions and want an image removed or replaced, contact us
+and it will be done the same day. The honest long-term fix is written permission
+from each institution, or CampusRaahi's own photography.

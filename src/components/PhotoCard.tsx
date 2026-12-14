@@ -5,9 +5,11 @@ import { Camera, ExternalLink } from "lucide-react";
  * Campus media slot.
  *
  * CampusRaahi publishes a photograph only when it genuinely depicts the
- * institution AND we hold the right to use it (an authorisation from the
- * institution, or a free licence such as CC-BY). Pass `src` only in those
- * cases, and pass `credit` whenever the licence requires attribution.
+ * institution it is captioned with. Three sources qualify: an authorisation
+ * from the institution, a free licence such as CC BY / CC0, or the
+ * institution's own official website (copyright stays with them; we credit and
+ * link back, and remove on request). Pass `src` only in those cases, and always
+ * pass `credit` so the source is visible on the image.
  *
  * With no `src` the slot renders a designed identity panel — a monogram on a
  * gradient derived from the institution's own name — plus a link to the

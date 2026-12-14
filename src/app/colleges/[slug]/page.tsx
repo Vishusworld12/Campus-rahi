@@ -177,10 +177,11 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
               />
             </div>
             <p className="mt-3 text-xs leading-relaxed text-muted">
-              Photo policy: we publish a photograph only when it genuinely depicts this institution and we
-              hold the right to use it — an authorisation from the institution, or a free licence such as
-              CC BY / CC0, credited on the image. Never stock photos, never AI images, never a photograph
-              of a different campus.{" "}
+              Photo policy: we publish a photograph only when it genuinely depicts this institution —
+              never stock photos, never AI images, never a photograph of a different campus. The source
+              is credited on every image: either a free licence (CC0 / CC BY / CC BY-SA), or the
+              institution&apos;s own official website, in which case copyright remains theirs and we remove
+              the image on request.{" "}
               {c.photo
                 ? `The photograph above is published under ${c.photo.licence} and archived with its licence page.`
                 : "No such photograph is available for this institution yet, so the panels below link to its official media instead."}
