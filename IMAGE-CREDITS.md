@@ -18,8 +18,9 @@ institution's own gallery rather than a stand-in picture.
 
 **One thing this check caught:** Amrapali University's own website serves a file
 named `amrapali-campus.jpg` that is in fact a photograph of an American
-university campus. It is not published here. A photo being on a college's site
-does not make it a photo of that college.
+university campus. It is not published here — the Amrapali image that ships is the campus
+entrance gate at Lamachaur, from the same site. A photo being on a college's
+site does not make it a photo of that college.
 
 ## Campus photography — from the institution's own website
 
@@ -27,6 +28,7 @@ Copyright remains with each institution; credited and linked on the image, remov
 
 | Institution | File | Source |
 |---|---|---|
+| Amrapali University, Haldwani | `public/images/colleges/amrapali-university.jpg` | [amrapali.ac.in](https://amrapali.ac.in/campus-life/life-at-amrapali) |
 | COER University (formerly College of Engineering Roorkee) | `public/images/colleges/coer-university.jpg` | [coeruniversity.ac.in](https://coeruniversity.ac.in) |
 | GRD Institute of Management & Technology | `public/images/colleges/grd-imt-dehradun.jpg` | [grdedu.in](https://grdedu.in) |
 | Jigyasa University (formerly Himgiri Zee University) | `public/images/colleges/jigyasa-university.jpg` | [www.jigyasauniversity.edu.in](https://www.jigyasauniversity.edu.in) |
@@ -38,6 +40,7 @@ Copyright remains with each institution; credited and linked on the image, remov
 | Swami Rama Himalayan University | `public/images/colleges/swami-rama-himalayan-university.jpg` | [srhu.edu.in](https://srhu.edu.in/campus-life/) |
 | The ICFAI University, Dehradun | `public/images/colleges/icfai-university-dehradun.jpg` | [iudehradun.edu.in](https://iudehradun.edu.in) |
 | Tulas University, Dehradun (formerly Tula's Institute) | `public/images/colleges/tulas-university.jpg` | [tulas.edu.in](https://tulas.edu.in/infrastructure) |
+| Uttaranchal University | `public/images/colleges/uttaranchal-university.jpg` | [uudoon.in](https://uudoon.in/student-services/hostels) |
 
 ## Campus photography — freely licensed
 
@@ -72,17 +75,11 @@ credit shown is fine. If a file is cropped, overlaid with text or composited
 into a new graphic, that derivative must itself be released under the same
 CC BY-SA licence. The **CC0** and **CC BY** files carry no such obligation.
 
-## Institutions still without a photograph (4 of 23)
+## Institutions still without a photograph (2 of 23)
 
 Nothing publishable was found under a free licence, and their own websites carry
 no usable campus photograph either. These pages show the labelled identity panel.
 
-- **Uttaranchal University** — the website uses stock student portraits and
-  ranking banners; the only free-licence file is a 617×412 indoor ceremony shot,
-  and the Wikipedia infobox image is non-free.
-- **Amrapali University** — the website's "campus" image is a foreign campus
-  (see note above); the Commons files are 2007 `PD-self` uploads whose author is
-  recorded only as "owner".
 - **Surajmal University** — the website uses stock photography throughout
   (beaches, mountains, generic laboratories). No campus image exists on it.
 - **Sparsh Himalaya University** — no images served in the page source at all.

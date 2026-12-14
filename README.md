@@ -86,7 +86,7 @@ public/images/  brand assets
 
 Tracked honestly rather than hidden — see each institution's `dataGaps` and `verification` fields:
 
-- 19 of 23 institutions have a campus photograph; 4 have none we could verify (listed in [IMAGE-CREDITS.md](IMAGE-CREDITS.md)). Website-sourced images remain the institutions' copyright and are used with credit and a link back, pending written permission.
+- 21 of 23 institutions have a campus photograph; 2 have none we could verify (listed in [IMAGE-CREDITS.md](IMAGE-CREDITS.md)). Website-sourced images remain the institutions' copyright and are used with credit and a link back, pending written permission — ready-to-send request messages are in [PHOTO-PERMISSION-TEMPLATE.md](PHOTO-PERMISSION-TEMPLATE.md).
 - Several institutions publish no fee figures openly, or publish them only as images/PDFs.
 - NAAC grades claimed by some institutions are not verified against the NAAC database and are labelled as claims.
 - The nine hill districts have no publishable verified private institution yet; those pages show an honest empty state.

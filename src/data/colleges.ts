@@ -308,6 +308,14 @@ export const COLLEGES: College[] = [
     naac: "A+ (first cycle, university-stated)",
     website: "https://www.uudoon.in",
     galleryUrl: "https://uudoon.in/campus-life/image-gallery",
+    photo: {
+      src: "/images/colleges/uttaranchal-university.jpg",
+      alt: "Hostel block on the Uttaranchal University campus at Premnagar, Dehradun.",
+      credit: "Photo: Uttaranchal University (official website)",
+      creditUrl: "https://uudoon.in/student-services/hostels",
+      licence: "Institution website",
+      sourcePage: "https://uudoon.in/student-services/hostels",
+    },
     socials: {
       instagram: "https://www.instagram.com/uttaranchaluniversitydehradun/",
       facebook: "https://www.facebook.com/UttaranchalUniversityDehradun/",
@@ -870,6 +878,14 @@ export const COLLEGES: College[] = [
     approvals: ["UGC-recognised private university", "AICTE (claimed)", "PCI (claimed)", "NCTE (claimed)"],
     approvalsNote: "Regulator claims beyond the UGC listing are institution-stated; NAAC not mentioned.",
     website: "https://www.amrapali.ac.in/",
+    photo: {
+      src: "/images/colleges/amrapali-university.jpg",
+      alt: "Entrance gate of the Amrapali campus at Lamachaur, Haldwani.",
+      credit: "Photo: Amrapali University (official website)",
+      creditUrl: "https://amrapali.ac.in/campus-life/life-at-amrapali",
+      licence: "Institution website",
+      sourcePage: "https://amrapali.ac.in/campus-life/life-at-amrapali",
+    },
     socials: {
       facebook: "https://www.facebook.com/AU.HLD",
       x: "https://twitter.com/agihld",
