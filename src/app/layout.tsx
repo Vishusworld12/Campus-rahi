@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Lato, Fredoka } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StoreProvider } from "@/lib/store";
 import { WaProvider } from "@/components/WaContext";
 import { SITE } from "@/lib/site";
+import { coverage } from "@/data/colleges";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
+const lato = Lato({ subsets: ["latin"], weight: ["300", "400", "700", "900"], variable: "--font-lato" });
+const fredoka = Fredoka({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-fredoka" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
@@ -29,12 +30,18 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Computed on the server so the header never ships the full dataset
+  // to the browser and the counts can never drift from the data.
+  const districtCounts = Object.fromEntries(
+    coverage().filter((d) => d.colleges.length > 0).map((d) => [d.slug, d.colleges.length])
+  );
+
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${lato.variable} ${fredoka.variable}`}>
       <body>
         <StoreProvider>
           <WaProvider>
-            <Header />
+            <Header districtCounts={districtCounts} />
             <main>{children}</main>
             <Footer />
           </WaProvider>

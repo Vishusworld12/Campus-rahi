@@ -10,6 +10,7 @@ import { COLLEGES, FEATURED, coverage } from "@/data/colleges";
 import { getProgrammes } from "@/data/programmes";
 import { COURSES } from "@/data/courses";
 import { FAQS } from "@/data/faqs";
+import { SITE } from "@/lib/site";
 
 const SectionHead = ({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) => (
   <div className="mx-auto mb-8 max-w-2xl text-center">
@@ -24,6 +25,11 @@ export default function Home() {
     ["shivalik-university", "graphic-era-university", "upes-dehradun", "dit-university", "quantum-university", "swami-rama-himalayan-university"].includes(c.slug)
   );
   const dist = coverage();
+  // Derived from the dataset at build time so these can never become stale claims.
+  const totalProgrammes = COLLEGES.reduce((t, c) => t + getProgrammes(c.slug).length, 0);
+  const totalBranches = COLLEGES.reduce(
+    (t, c) => t + getProgrammes(c.slug).reduce((m, pr) => m + pr.branches.length, 0), 0);
+  const districtsCovered = dist.filter((d) => d.colleges.length > 0).length;
 
   return (
     <>
@@ -64,6 +70,26 @@ export default function Home() {
           </div>
           <HeroCarousel />
         </div>
+      </section>
+
+      {/* 3. Verified-coverage strip — every figure derived from our own dataset */}
+      <section className="border-b border-line bg-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-line px-5 lg:grid-cols-4">
+          {[
+            { v: COLLEGES.length, k: "Verified private institutions" },
+            { v: totalProgrammes, k: "Programmes catalogued" },
+            { v: totalBranches, k: "Branches & specialisations" },
+            { v: `${districtsCovered} of 13`, k: "Districts covered so far" },
+          ].map((s2) => (
+            <div key={s2.k} className="bg-white px-4 py-7 text-center">
+              <p className="font-heading text-3xl font-bold text-navy">{s2.v}</p>
+              <p className="mt-1 text-xs font-semibold text-muted">{s2.k}</p>
+            </div>
+          ))}
+        </div>
+        <p className="pb-5 text-center text-[0.68rem] text-muted">
+          Counted directly from our published dataset — not a marketing figure. Last verified {SITE.lastVerified}.
+        </p>
       </section>
 
       {/* 4. Explore by course */}
@@ -135,8 +161,16 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-5 py-16">
         <SectionHead eyebrow="Discover" title="Popular Private Universities" sub="Dehradun and Roorkee's leading private campuses — researched from official websites and official social media." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {popular.map((c) => (
-            <CollegeCard key={c.slug} college={c} />
+          {popular.map((c, i) => (
+            <div key={c.slug} className="relative">
+              <span
+                aria-hidden="true"
+                className="absolute -left-1 -top-3 z-10 font-heading text-4xl font-bold text-aqua/30"
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <CollegeCard college={c} />
+            </div>
           ))}
         </div>
         <div className="mt-8 text-center">
@@ -204,16 +238,26 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5">
           <SectionHead eyebrow="Explore by district" title="All 13 Districts of Uttarakhand" sub="Honest coverage: districts still under research are marked — we'd rather say 'coming soon' than invent colleges." />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {dist.map((d) => (
+            {dist.map((d, i) => (
               <Link
                 key={d.district}
                 href={`/districts/${d.slug}`}
-                className={`rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:shadow-md ${d.verified ? "border-line bg-bg" : "border-dashed border-line bg-white opacity-75"}`}
+                className={`group relative overflow-hidden rounded-xl3 border transition hover:-translate-y-0.5 hover:shadow-card ${d.verified ? "border-transparent" : "border-dashed border-line bg-white"}`}
               >
-                <p className="font-heading text-sm font-bold text-navy">{d.district}</p>
-                <p className="mt-0.5 text-xs text-muted">
-                  {d.verified ? `${d.colleges.length} verified private institution${d.colleges.length > 1 ? "s" : ""}` : "Research in progress"}
-                </p>
+                {d.verified && (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 ${["grad-navy", "grad-aqua", "grad-dusk", "grad-teal", "grad-lime", "grad-plum"][i % 6]}`}
+                  />
+                )}
+                <span className="relative block p-4">
+                  <span className={`block font-heading text-sm font-bold ${d.verified ? "text-white" : "text-navy"}`}>
+                    {d.district}
+                  </span>
+                  <span className={`mt-0.5 block text-xs ${d.verified ? "text-white/80" : "text-muted"}`}>
+                    {d.verified ? `${d.colleges.length} verified private institution${d.colleges.length > 1 ? "s" : ""}` : "Research in progress"}
+                  </span>
+                </span>
               </Link>
             ))}
           </div>

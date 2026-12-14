@@ -59,3 +59,37 @@ export const NAV = [
   },
   { label: "Scholarships", href: "/scholarships" },
 ] as const;
+
+/**
+ * Compact menu data for the header mega-menu.
+ * Deliberately duplicated in a light form so the client bundle never has to
+ * pull in the full COLLEGES / COURSES datasets.
+ */
+export const COURSE_MENU = [
+  { slug: "engineering", label: "Engineering", emoji: "⚙️" },
+  { slug: "computer-applications", label: "Computer Applications", emoji: "💻" },
+  { slug: "management", label: "Management", emoji: "📊" },
+  { slug: "medical", label: "Medical", emoji: "🩺" },
+  { slug: "nursing", label: "Nursing & Paramedical", emoji: "🏥" },
+  { slug: "pharmacy", label: "Pharmacy", emoji: "💊" },
+  { slug: "agriculture", label: "Agriculture", emoji: "🌾" },
+  { slug: "law", label: "Law", emoji: "⚖️" },
+  { slug: "commerce", label: "Commerce", emoji: "🧾" },
+  { slug: "science", label: "Science", emoji: "🔬" },
+  { slug: "arts", label: "Arts & Humanities", emoji: "🎭" },
+  { slug: "hotel-management", label: "Hotel Management", emoji: "🍽️" },
+  { slug: "architecture", label: "Architecture", emoji: "📐" },
+  { slug: "education", label: "Education", emoji: "📚" },
+  { slug: "design", label: "Design", emoji: "🎨" },
+  { slug: "diploma", label: "Diploma & Polytechnic", emoji: "🔧" },
+] as const;
+
+/** Districts that currently have at least one published private institution.
+ *  Counts are computed server-side and passed into the header, so they can
+ *  never drift out of step with the dataset. */
+export const DISTRICT_MENU = [
+  { slug: "dehradun", label: "Dehradun" },
+  { slug: "haridwar", label: "Haridwar / Roorkee" },
+  { slug: "nainital", label: "Nainital / Haldwani" },
+  { slug: "udham-singh-nagar", label: "Udham Singh Nagar" },
+] as const;
