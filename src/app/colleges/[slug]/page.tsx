@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { HERO_WASH } from "@/components/PageHero";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -78,12 +79,29 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
 
       {/* Hero band */}
       <section className="relative overflow-hidden bg-navy-dark text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-45"
-          style={{ background: HERO_WASH }}
-        />
-        <div className="relative mx-auto max-w-7xl px-5 py-14">
+        <div className="relative overflow-hidden">
+          {c.photo && (
+            <>
+              <Image
+                src={c.photo.src}
+                alt={c.photo.alt}
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover opacity-60"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-r from-navy-dark/95 via-navy-dark/70 to-navy-dark/25"
+              />
+            </>
+          )}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 ${c.photo ? "opacity-25" : "opacity-45"}`}
+            style={{ background: HERO_WASH }}
+          />
+          <div className="relative mx-auto max-w-7xl px-5 py-14">
           <nav className="text-xs text-white/45" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-lime">Home</Link> / <Link href="/colleges" className="hover:text-lime">Colleges</Link> / {c.shortName}
           </nav>
@@ -109,7 +127,9 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
                 {c.nirf && <span className="rounded-full border border-lime/50 bg-lime/10 px-3 py-1 text-xs font-semibold text-lime">{c.nirf}</span>}
               </div>
             </div>
-            <div className="flex flex-col items-end gap-3">
+            <div
+              className={`flex flex-col items-end gap-3 ${c.photo ? "rounded-xl2 bg-navy-dark/55 p-4 backdrop-blur-sm" : ""}`}
+            >
               <CollegeActions slug={c.slug} />
               <a href={c.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm font-semibold text-lime hover:underline">
                 Official website <ExternalLink className="h-3.5 w-3.5" />
@@ -124,6 +144,20 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
                 </div>
               )}
             </div>
+            </div>
+
+            {c.photo && (
+              <p className="mt-7 text-[0.65rem] text-white/45">
+                <a
+                  href={c.photo.creditUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline-offset-2 transition hover:text-white/70 hover:underline"
+                >
+                  {c.photo.credit}
+                </a>
+              </p>
+            )}
           </div>
         </div>
 
