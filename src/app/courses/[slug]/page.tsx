@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { COURSES, getCourse, collegesForCourse } from "@/data/courses";
 import { CollegeCard } from "@/components/CollegeCard";
-import { SubHead } from "@/components/PageHero";
+import { PageHero, SubHead } from "@/components/PageHero";
 import { WaContext } from "@/components/WaContext";
 import { waLink, waCourseMessage } from "@/lib/wa";
 
@@ -32,31 +31,23 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   return (
     <>
       <WaContext value={c.name} />
-      <section className="relative overflow-hidden bg-navy-dark text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-45"
-          style={{
-            background:
-              "radial-gradient(55% 55% at 80% 15%, rgba(31,195,224,0.18), transparent 70%), radial-gradient(45% 45% at 10% 90%, rgba(180,229,26,0.12), transparent 70%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-7xl px-5 py-14">
-          <nav className="text-xs text-white/45" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-lime">Home</Link> / <Link href="/courses" className="hover:text-lime">Courses</Link> / {c.name.split(" (")[0]}
-          </nav>
-          <div className="mt-5 flex items-center gap-4">
+      <PageHero
+        crumbs={[{ label: "Courses", href: "/courses" }]}
+        crumbLabel={c.name.split(" (")[0]}
+        title={
+          <span className="flex items-center gap-4">
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl2 bg-white/10 text-3xl" aria-hidden="true">
               {c.emoji}
             </span>
-            <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{c.name}</h1>
-          </div>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70">{c.blurb}</p>
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-lime">
-            {colleges.length} verified institution{colleges.length === 1 ? "" : "s"} offering this in Uttarakhand
-          </p>
-        </div>
-      </section>
+            {c.name}
+          </span>
+        }
+        sub={c.blurb}
+      >
+        <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-lime">
+          {colleges.length} verified institution{colleges.length === 1 ? "" : "s"} offering this in Uttarakhand
+        </p>
+      </PageHero>
 
       <div className="mx-auto max-w-7xl px-5 py-12">
         <div className="grid gap-4 sm:grid-cols-3">

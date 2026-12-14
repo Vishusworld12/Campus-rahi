@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HERO_WASH } from "@/components/PageHero";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink, MapPin, BadgeCheck, Camera } from "lucide-react";
@@ -80,10 +81,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-45"
-          style={{
-            background:
-              "radial-gradient(55% 55% at 80% 15%, rgba(31,195,224,0.18), transparent 70%), radial-gradient(45% 45% at 10% 90%, rgba(180,229,26,0.12), transparent 70%)",
-          }}
+          style={{ background: HERO_WASH }}
         />
         <div className="relative mx-auto max-w-7xl px-5 py-14">
           <nav className="text-xs text-white/45" aria-label="Breadcrumb">

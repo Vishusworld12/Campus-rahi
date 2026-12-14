@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { COLLEGES, getCollege } from "@/data/colleges";
 import { getProgrammes, getProgramme, getBranch } from "@/data/programmes";
+import { PageHero } from "@/components/PageHero";
 import { SupportCard } from "@/components/SupportCard";
 import { WaContext } from "@/components/WaContext";
 import { waLink } from "@/lib/wa";
@@ -44,31 +45,30 @@ export default async function BranchPage({ params }: { params: Params }) {
   return (
     <>
       <WaContext value={`${p.name} ${b.name} at ${c.shortName}`} />
-      <section className="relative overflow-hidden bg-navy-dark text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-45"
-          style={{
-            background:
-              "radial-gradient(55% 55% at 80% 15%, rgba(31,195,224,0.18), transparent 70%), radial-gradient(45% 45% at 10% 90%, rgba(180,229,26,0.12), transparent 70%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-7xl px-5 py-12">
-          <nav className="text-xs text-white/45" aria-label="Breadcrumb">
-            <Link href={`/colleges/${c.slug}`} className="hover:text-lime">{c.shortName}</Link> /{" "}
-            <Link href={`/colleges/${c.slug}/courses`} className="hover:text-lime">Courses</Link> /{" "}
-            <Link href={`/colleges/${c.slug}/courses/${p.slug}`} className="hover:text-lime">{p.name}</Link> / {b.name}
-          </nav>
-          <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.18em] text-lime">Branch / specialisation</p>
-          <h1 className="mt-2 font-heading text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-            {p.name} — {b.name}
-          </h1>
-          <p className="mt-2 text-sm text-white/70">
-            at <Link href={`/colleges/${c.slug}`} className="font-semibold text-lime hover:underline">{c.name}</Link>
-            {c.featured && <span className="ml-2 rounded-full bg-lime px-2 py-0.5 text-[0.55rem] font-extrabold uppercase text-navy">Promoted</span>}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        compact
+        crumbs={[
+          { label: c.shortName, href: `/colleges/${c.slug}` },
+          { label: "Courses", href: `/colleges/${c.slug}/courses` },
+          { label: p.name, href: `/colleges/${c.slug}/courses/${p.slug}` },
+        ]}
+        crumbLabel={b.name}
+        eyebrow="Branch / specialisation"
+        title={`${p.name} — ${b.name}`}
+        sub={
+          <>
+            at{" "}
+            <Link href={`/colleges/${c.slug}`} className="font-semibold text-lime hover:underline">
+              {c.name}
+            </Link>
+            {c.featured && (
+              <span className="ml-2 rounded-full bg-lime px-2 py-0.5 text-[0.55rem] font-extrabold uppercase text-navy">
+                Promoted
+              </span>
+            )}
+          </>
+        }
+      />
 
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-10 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0 space-y-8">

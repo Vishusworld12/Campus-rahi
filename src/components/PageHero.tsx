@@ -9,9 +9,18 @@ import Link from "next/link";
  * is passed, which callers do only for imagery whose licence has been verified
  * and whose credit is rendered over it.
  */
+/**
+ * The aqua/lime wash used behind every hero band. Exported so the few heroes
+ * that cannot use `PageHero` (the college detail page) stay in step with it
+ * instead of carrying their own copy of the gradient.
+ */
+export const HERO_WASH =
+  "radial-gradient(55% 55% at 80% 15%, rgba(31,195,224,0.18), transparent 70%), radial-gradient(45% 45% at 10% 90%, rgba(180,229,26,0.12), transparent 70%)";
+
 export function PageHero({
   eyebrow,
   title,
+  crumbLabel,
   sub,
   crumbs = [],
   children,
@@ -20,6 +29,8 @@ export function PageHero({
 }: {
   eyebrow?: string;
   title: React.ReactNode;
+  /** Last breadcrumb. Required when `title` is not a plain string. */
+  crumbLabel?: string;
   sub?: React.ReactNode;
   /** Intermediate breadcrumbs — "Home" is always prepended, the title is the last crumb. */
   crumbs?: { label: string; href: string }[];
@@ -46,10 +57,7 @@ export function PageHero({
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 ${image ? "opacity-25" : "opacity-45"}`}
-        style={{
-          background:
-            "radial-gradient(55% 55% at 80% 15%, rgba(31,195,224,0.18), transparent 70%), radial-gradient(45% 45% at 10% 90%, rgba(180,229,26,0.12), transparent 70%)",
-        }}
+        style={{ background: HERO_WASH }}
       />
       <div className={`relative mx-auto max-w-7xl px-5 ${compact ? "py-10" : "py-14"}`}>
         <nav className="text-xs text-white/45" aria-label="Breadcrumb">
@@ -60,7 +68,9 @@ export function PageHero({
               <Link href={cr.href} className="transition hover:text-lime">{cr.label}</Link>
             </span>
           ))}
-          <span className="text-white/70">{" / "}{typeof title === "string" ? title : ""}</span>
+          {(crumbLabel ?? (typeof title === "string" ? title : null)) && (
+            <span className="text-white/70">{" / "}{crumbLabel ?? (title as string)}</span>
+          )}
         </nav>
 
         {eyebrow && (
