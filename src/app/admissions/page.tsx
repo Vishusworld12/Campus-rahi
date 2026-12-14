@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { CalendarDays, FileCheck2, Lock } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { SupportCard } from "@/components/SupportCard";
+import { PageHero, SubHead } from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Admission Process Guide — Uttarakhand Colleges",
@@ -32,36 +33,42 @@ const DOCS = [
 
 export default function AdmissionsPage() {
   return (
-    <div className="mx-auto max-w-7xl px-5 py-10">
-      <nav className="text-xs text-muted" aria-label="Breadcrumb">
-        <Link href="/" className="hover:underline">Home</Link> / Admissions
-      </nav>
-      <h1 className="mt-2 font-heading text-3xl font-extrabold text-navy">Admission Process Guide 2026-27</h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted">
-        Everything here is free to read — no forms, no sign-ups. The enquiry form at the bottom is
-        strictly optional, for students who want personalised help.
-      </p>
+    <>
+      <PageHero
+        eyebrow="Step-by-step guide"
+        title="Admission Process Guide 2026-27"
+        sub="Everything here is free to read — no forms, no sign-ups, nothing hidden. The enquiry form at the bottom is strictly optional, for students who want personalised help."
+      >
+        <div className="flex flex-wrap gap-x-7 gap-y-2 text-xs text-white/60">
+          <span className="flex items-center gap-1.5"><Lock className="h-4 w-4 text-lime" /> No registration required</span>
+          <span className="flex items-center gap-1.5"><FileCheck2 className="h-4 w-4 text-lime" /> Document checklist included</span>
+          <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4 text-lime" /> Month-by-month timeline</span>
+        </div>
+      </PageHero>
 
-      <h2 className="mt-10 font-heading text-xl font-extrabold text-navy">Which entrance route applies to you?</h2>
+      <div className="mx-auto max-w-7xl px-5 py-12">
+      <SubHead>Which entrance route applies to you?</SubHead>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {EXAMS.map(([name, desc]) => (
-          <div key={name} className="rounded-2xl border border-line bg-white p-5">
+          <div key={name} className="rounded-xl2 border border-line bg-white p-5 shadow-soft transition hover:border-aqua/40 hover:shadow-card">
             <p className="font-heading text-sm font-bold text-navy">{name}</p>
-            <p className="mt-1.5 text-sm text-muted">{desc}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">{desc}</p>
           </div>
         ))}
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_300px]">
         <div>
-          <h2 className="font-heading text-xl font-extrabold text-navy">Documents checklist</h2>
+          <SubHead>Documents checklist</SubHead>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {DOCS.map((d) => (
-              <li key={d} className="rounded-xl border border-line bg-white p-3 text-sm text-ink/85">📄 {d}</li>
+              <li key={d} className="flex items-start gap-2 rounded-xl2 border border-line bg-white p-3 text-sm text-ink/85 transition hover:border-aqua/40">
+                <FileCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-aqua-dark" aria-hidden="true" /> {d}
+              </li>
             ))}
           </ul>
 
-          <h2 className="mt-10 font-heading text-xl font-extrabold text-navy">A realistic timeline</h2>
+          <div className="mt-10"><SubHead>A realistic timeline</SubHead></div>
           <ol className="mt-4 space-y-3 text-sm">
             {[
               ["Dec – Feb", "Shortlist colleges, register for entrance exams, check last year's cutoffs."],
@@ -69,9 +76,9 @@ export default function AdmissionsPage() {
               ["Jun – Jul", "Results, counselling rounds, seat allotment, fee payment and document verification."],
               ["Aug – Sep", "Hostel allotment, induction programmes, classes begin. Late/spot rounds for vacant seats."],
             ].map(([t, d]) => (
-              <li key={t} className="flex gap-4 rounded-2xl border border-line bg-white p-4">
-                <span className="w-20 shrink-0 font-heading text-xs font-extrabold text-navy">{t}</span>
-                <span className="text-ink/85">{d}</span>
+              <li key={t} className="flex gap-4 rounded-xl2 border border-line bg-white p-4 shadow-soft">
+                <span className="w-20 shrink-0 rounded-full bg-aqua-light px-2 py-1 text-center font-heading text-[0.68rem] font-extrabold text-aqua-dark">{t}</span>
+                <span className="leading-relaxed text-ink/85">{d}</span>
               </li>
             ))}
           </ol>
@@ -81,9 +88,10 @@ export default function AdmissionsPage() {
         </aside>
       </div>
 
-      <div className="mt-14" id="enquiry">
-        <EnquiryForm />
+        <div className="mt-14" id="enquiry">
+          <EnquiryForm />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

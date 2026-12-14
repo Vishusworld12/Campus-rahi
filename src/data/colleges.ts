@@ -120,6 +120,14 @@ export const COLLEGES: College[] = [
     naac: "A+",
     nirf: "NIRF 2025: ~#52 University",
     website: "https://geu.ac.in",
+    photo: {
+      src: "/images/colleges/graphic-era-university.jpg",
+      alt: "Aerial view of the Graphic Era (Deemed to be University) campus, Dehradun",
+      credit: "Ujjwalpachori94 / CC BY-SA 3.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Aerial_view_of_graphic_era_university.jpg",
+      licence: "CC BY-SA 3.0",
+      sourcePage: "https://commons.wikimedia.org/wiki/File:Aerial_view_of_graphic_era_university.jpg",
+    },
     galleryUrl: "https://geu.ac.in/life-geu/virtual-tour",
     socials: {
       instagram: "https://www.instagram.com/geuofficial/",
@@ -141,7 +149,7 @@ export const COLLEGES: College[] = [
     facilities: ["Modern computing labs", "Sports complex", "Virtual campus tour available online"],
     lastVerified: "9 December 2026",
     feesNote: "Official 'Intake 2027' fee pages publish band-based (merit-scholarship) fees per programme — no single flat fee exists. One-time: admission ₹17–27k + caution ₹5k + other charges ₹21,500/yr; hostel ₹1.20–2.30 L/yr.",
-    verification: { identity: true, privateOwnership: true, programmesComplete: true, feesVerified: "full", placementsVerified: "partial", photosAuthorised: false },
+    verification: { identity: true, privateOwnership: true, programmesComplete: true, feesVerified: "full", placementsVerified: "partial", photosAuthorised: true },
   },
   {
     slug: "upes-dehradun",
@@ -159,6 +167,14 @@ export const COLLEGES: College[] = [
     naac: "A",
     nirf: "NIRF 2025: #46 University • #18 Law • #36 Management",
     website: "https://www.upes.ac.in",
+    photo: {
+      src: "/images/colleges/upes-dehradun.jpg",
+      alt: "Academic block and plaza at the UPES Bidholi campus, Dehradun",
+      credit: "SarthakGarg02 / CC BY-SA 4.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:UPES_Campus.jpg",
+      licence: "CC BY-SA 4.0",
+      sourcePage: "https://commons.wikimedia.org/wiki/File:UPES_Campus.jpg",
+    },
     galleryUrl: "https://www.upes.ac.in/campus-life",
     socials: {
       instagram: "https://www.instagram.com/upes_dehradun/",
@@ -179,7 +195,7 @@ export const COLLEGES: College[] = [
     facilities: ["Advanced energy & engineering labs", "Moot court", "Design studios", "Two foothill campuses"],
     lastVerified: "9 December 2026",
     feesNote: "Sample official 1st-year fees: B.Tech CSE ₹5,16,600; B.Des ₹5,52,000; BBA ₹3,74,000. The full per-programme fee table loads behind an interactive filter and could not be bulk-verified; application fee ₹1,750.",
-    verification: { identity: true, privateOwnership: true, programmesComplete: true, feesVerified: "partial", placementsVerified: "partial", photosAuthorised: false },
+    verification: { identity: true, privateOwnership: true, programmesComplete: true, feesVerified: "partial", placementsVerified: "partial", photosAuthorised: true },
   },
   {
     slug: "dit-university",
@@ -196,6 +212,14 @@ export const COLLEGES: College[] = [
     approvals: ["UGC-recognised", "AICTE-approved programmes"],
     naac: "Accredited (grade conflicting across sources — verify)",
     website: "https://www.dituniversity.edu.in",
+    photo: {
+      src: "/images/colleges/dit-university.jpg",
+      alt: "The VASTU architecture block at DIT University, Dehradun, with the Doon hills behind",
+      credit: "DIT University / CC BY-SA 3.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:DIT_University_Architecture_Building.JPG",
+      licence: "CC BY-SA 3.0",
+      sourcePage: "https://commons.wikimedia.org/wiki/File:DIT_University_Architecture_Building.JPG",
+    },
     galleryUrl: "https://www.dituniversity.edu.in/gallery",
     socials: {
       instagram: "https://www.instagram.com/dituniversity/",
@@ -215,7 +239,7 @@ export const COLLEGES: College[] = [
     facilities: ["Hillside campus", "Innovation centre", "Modern labs"],
     lastVerified: "9 December 2026",
     feesNote: "Official 2026-27 first-year fees published per programme (2 installments/yr; MBA 3). Uttarakhand/Himalayan-state quota: 25% tuition scholarship. One-time ₹10k admission + ₹5k refundable caution.",
-    verification: { identity: true, privateOwnership: true, programmesComplete: true, feesVerified: "full", placementsVerified: "partial", photosAuthorised: false },
+    verification: { identity: true, privateOwnership: true, programmesComplete: true, feesVerified: "full", placementsVerified: "partial", photosAuthorised: true },
   },
   {
     slug: "quantum-university",
@@ -302,6 +326,14 @@ export const COLLEGES: College[] = [
       "Private university on Chakrata Road offering ~200 programmes — engineering, pharmacy, nursing, design, law and an attached Ayurveda medical college.",
     approvals: ["UGC-recognised", "NAAC accredited (grade conflicts across sources — verify)"],
     website: "https://www.dbuu.ac.in",
+    photo: {
+      src: "/images/colleges/dev-bhoomi-uttarakhand-university.jpg",
+      alt: "Aerial view of the Dev Bhoomi Uttarakhand University campus, Dehradun",
+      credit: "Thapliyal Nitin / CC BY-SA 4.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Dev_Bhoomi_Uttarakhand_University.jpg",
+      licence: "CC BY-SA 4.0",
+      sourcePage: "https://commons.wikimedia.org/wiki/File:Dev_Bhoomi_Uttarakhand_University.jpg",
+    },
     socials: { instagram: "https://www.instagram.com/dbuudehradun/" },
     streams: ["engineering", "management", "pharmacy", "medical", "nursing", "law", "design", "computer-applications", "agriculture"],
     placements: {
@@ -317,7 +349,7 @@ export const COLLEGES: College[] = [
       "Facebook/LinkedIn/YouTube URLs not verified",
       "University-status year needs confirmation",
     ],
-    verification: { identity: true, privateOwnership: true, programmesComplete: false, feesVerified: "none", placementsVerified: "none", photosAuthorised: false },
+    verification: { identity: true, privateOwnership: true, programmesComplete: false, feesVerified: "none", placementsVerified: "none", photosAuthorised: true },
   },
   {
     slug: "graphic-era-hill-university",
@@ -334,6 +366,14 @@ export const COLLEGES: College[] = [
     approvals: ["UGC 2(f)", "AICTE-approved", "NBA-accredited programmes"],
     naac: "A+",
     website: "https://gehu.ac.in/dehradun",
+    photo: {
+      src: "/images/colleges/graphic-era-hill-university.jpg",
+      alt: "Graphic Era Hill University — Bhimtal campus building (not the Dehradun campus)",
+      credit: "Bhimtal campus · Ravi Dwivedi / CC BY-SA 4.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Graphic_Era_Hill_University_Bhimtal_Campus.jpg",
+      licence: "CC BY-SA 4.0",
+      sourcePage: "https://commons.wikimedia.org/wiki/File:Graphic_Era_Hill_University_Bhimtal_Campus.jpg",
+    },
     galleryUrl: "https://gehu.ac.in/dehradun/gallery/",
     socials: {
       instagram: "https://www.instagram.com/graphicerahilluniversity/",
@@ -350,7 +390,7 @@ export const COLLEGES: College[] = [
     facilities: ["Shared placement ecosystem with Graphic Era", "Campuses at Dehradun, Bhimtal, Haldwani"],
     lastVerified: "9 December 2026",
     feesNote: "Band-based official fees ('Intake 2027'): Year-1 net payable varies by 12th %/JEE/CUET band; separate lower Uttarakhand/hill-state fee on 50% of seats. Catalogue here covers the Dehradun campus (Bhimtal/Haldwani have separate sub-sites).",
-    verification: { identity: true, privateOwnership: true, programmesComplete: true, feesVerified: "full", placementsVerified: "partial", photosAuthorised: false },
+    verification: { identity: true, privateOwnership: true, programmesComplete: true, feesVerified: "full", placementsVerified: "partial", photosAuthorised: true },
   },
   {
     slug: "swami-rama-himalayan-university",
@@ -553,6 +593,14 @@ export const COLLEGES: College[] = [
     approvals: ["UGC-recognised (letter published)", "BCI-approved law (2026-27 letter)", "AIU member", "QS I-GAUGE E-LEAD"],
     approvalsNote: "NAAC is not mentioned on the official site — aggregator grade claims are NOT published here.",
     website: "https://www.iuu.ac/",
+    photo: {
+      src: "/images/colleges/ims-unison-university.jpg",
+      alt: "The main academic building at IMS Unison University, Dehradun",
+      credit: "Sarvesh UERF / CC0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:IMS_University_Campus_Shot.jpg",
+      licence: "CC0",
+      sourcePage: "https://commons.wikimedia.org/wiki/File:IMS_University_Campus_Shot.jpg",
+    },
     socials: {
       facebook: "https://www.facebook.com/IUUOfficial/",
       instagram: "https://www.instagram.com/imsunison_university/",
@@ -573,7 +621,7 @@ export const COLLEGES: College[] = [
     facilities: ["Forested Makkawala Greens campus", "Moot court", "Hospitality training facilities"],
     lastVerified: "9 December 2026",
     dataGaps: ["Fee figures live in official session-wise PDFs; machine-readable figures unavailable — aggregator estimates conflict"],
-    verification: { identity: true, privateOwnership: true, programmesComplete: false, feesVerified: "partial", placementsVerified: "partial", photosAuthorised: false },
+    verification: { identity: true, privateOwnership: true, programmesComplete: false, feesVerified: "partial", placementsVerified: "partial", photosAuthorised: true },
   },
   {
     slug: "icfai-university-dehradun",
@@ -827,6 +875,14 @@ export const COLLEGES: College[] = [
     approvals: ["AICTE & UGC recognition (institution-claimed, unverified)"],
     approvalsNote: "The UGC claim is unusual for an affiliated college and is published here only as the institution's own statement.",
     website: "https://hitdoon.ac.in/",
+    photo: {
+      src: "/images/colleges/himalayan-institute-of-technology.jpg",
+      alt: "Entrance gate and signage at Himalayan Institute of Technology, Dehradun",
+      credit: "Surajsingh19 / CC BY-SA 4.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Himalayan_Institute_of_Technology_Campus_Entry_Gate.jpg",
+      licence: "CC BY-SA 4.0",
+      sourcePage: "https://commons.wikimedia.org/wiki/File:Himalayan_Institute_of_Technology_Campus_Entry_Gate.jpg",
+    },
     socials: {
       facebook: "https://www.facebook.com/HITDoonOfficial",
       instagram: "https://www.instagram.com/hitdoonofficial",
@@ -846,7 +902,7 @@ export const COLLEGES: College[] = [
     facilities: ["Nehru Colony city campus", "School of Skill Development", "Hospitality training"],
     lastVerified: "9 December 2026",
     dataGaps: ["No fees published officially", "Sponsoring society name secondary-sourced", "Average-package claim flagged as implausible"],
-    verification: { identity: true, privateOwnership: true, programmesComplete: false, feesVerified: "none", placementsVerified: "none", photosAuthorised: false },
+    verification: { identity: true, privateOwnership: true, programmesComplete: false, feesVerified: "none", placementsVerified: "none", photosAuthorised: true },
   },
   {
     slug: "sparsh-himalaya-university",

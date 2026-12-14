@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHero } from "@/components/PageHero";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -9,17 +10,20 @@ export const metadata: Metadata = {
 };
 
 const H = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="mt-8 font-heading text-lg font-extrabold text-navy">{children}</h2>
+  <h2 className="mt-9 font-heading text-lg font-extrabold tracking-tight text-navy">{children}</h2>
 );
 
 export default function TermsPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-10 text-sm leading-relaxed text-ink/85">
-      <nav className="text-xs text-muted" aria-label="Breadcrumb">
-        <Link href="/" className="hover:underline">Home</Link> / Terms &amp; Disclaimer
-      </nav>
-      <h1 className="mt-2 font-heading text-3xl font-extrabold text-navy">Terms &amp; Disclaimer</h1>
-      <p className="mt-1 text-xs text-muted">Last updated: {SITE.lastVerified}</p>
+    <>
+      <PageHero
+        compact
+        eyebrow="Legal"
+        title="Terms & Disclaimer"
+        sub="CampusRaahi is an independent education discovery platform for Uttarakhand — not the official website of any university, college or government body."
+      />
+      <div className="mx-auto max-w-3xl px-5 py-12 text-sm leading-relaxed text-ink/85">
+        <p className="text-xs text-muted">Last updated: {SITE.lastVerified}</p>
 
       <H>Who we are</H>
       <p>
@@ -67,6 +71,7 @@ export default function TermsPage() {
         Questions or corrections: WhatsApp +91 99057 53056 (text only), or see the{" "}
         <Link href="/about" className="font-semibold text-navy underline">About page</Link>.
       </p>
-    </div>
+      </div>
+    </>
   );
 }

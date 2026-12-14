@@ -59,6 +59,29 @@ export interface Programme {
   sourceUrl?: string;
 }
 
+/**
+ * A campus photograph we are actually allowed to publish.
+ *
+ * Only two things qualify: (a) imagery the institution has authorised us to use,
+ * or (b) imagery under a free licence (CC0 / CC BY / CC BY-SA) whose licence we
+ * have read on the hosting page. `credit` is rendered on the image wherever the
+ * licence asks for attribution, and `licence`/`sourcePage` record the proof.
+ * Photographs are never substituted from another institution.
+ */
+export interface CollegePhoto {
+  /** Local path under /public — we archive a copy rather than hotlinking. */
+  src: string;
+  /** Describes what is actually in the frame, qualifiers included. */
+  alt: string;
+  /** Visible attribution line, e.g. "Ravi Dwivedi / CC BY-SA 4.0". */
+  credit?: string;
+  /** Link behind the credit — the licence page or the file page. */
+  creditUrl?: string;
+  licence: "CC0" | "CC BY 2.0" | "CC BY 4.0" | "CC BY-SA 2.0" | "CC BY-SA 3.0" | "CC BY-SA 4.0" | "Public domain" | "Institution-authorised";
+  /** The page the licence was read from. */
+  sourcePage: string;
+}
+
 export interface College {
   slug: string;
   name: string;
@@ -79,6 +102,8 @@ export interface College {
   nirf?: string;
   website: string;
   galleryUrl?: string;
+  /** Published only where the licence or an authorisation has been verified. */
+  photo?: CollegePhoto;
   socials: Partial<Record<"instagram" | "facebook" | "linkedin" | "youtube" | "x", string>>;
   streams: Stream[];
   feesNote?: string;

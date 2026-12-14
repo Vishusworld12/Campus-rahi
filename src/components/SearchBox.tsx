@@ -104,7 +104,7 @@ export function SearchBox({
   return (
     <div ref={boxRef} className="relative w-full">
       <div
-        className={`flex items-center gap-3 rounded-2xl border border-line bg-white shadow-sm transition focus-within:border-navy/40 focus-within:shadow-md ${large ? "px-5 py-4" : "px-4 py-3"}`}
+        className={`flex items-center gap-3 rounded-2xl border border-line bg-white shadow-soft transition focus-within:border-navy/40 focus-within:shadow-card ${large ? "px-5 py-4" : "px-4 py-3"}`}
       >
         <Search className={`shrink-0 text-muted ${large ? "h-5 w-5" : "h-4 w-4"}`} />
         <input
@@ -128,7 +128,7 @@ export function SearchBox({
       </div>
 
       {open && (
-        <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-2xl border border-line bg-white shadow-xl">
+        <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-2xl border border-line bg-white shadow-lift">
           {q.trim() ? (
             results.length ? (
               <ul role="listbox">

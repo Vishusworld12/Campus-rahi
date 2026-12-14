@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { Check, Search } from "lucide-react";
 import { COLLEGES, DISTRICTS } from "@/data/colleges";
 import { COURSES } from "@/data/courses";
 import { getProgrammes } from "@/data/programmes";
@@ -71,22 +72,13 @@ export function FinderClient() {
       .sort((a, b) => b.reasons.length - a.reasons.length);
   }, [course, district, budget, instType, needHostel]);
 
-  const sel = "w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm";
+  const sel =
+    "w-full rounded-xl2 border border-line bg-white px-3.5 py-2.5 text-sm transition focus:border-aqua focus:outline-none focus:ring-2 focus:ring-aqua/30";
   const lab = "mb-1 block text-xs font-bold text-navy";
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-10">
-      <nav className="text-xs text-muted" aria-label="Breadcrumb">
-        <Link href="/" className="hover:underline">Home</Link> / College Finder
-      </nav>
-      <h1 className="mt-2 font-heading text-3xl font-extrabold text-navy">Smart College Finder</h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted">
-        Get matching colleges with the reasons they fit — based only on verified data.
-        No name, phone number or registration needed. Results aren&apos;t sponsored: featured
-        institutions appear only when they genuinely match your filters.
-      </p>
-
-      <div className="mt-7 grid gap-4 rounded-3xl border border-line bg-white p-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mx-auto max-w-7xl px-5 py-12">
+      <div className="grid gap-4 rounded-xl3 border border-line bg-white p-6 shadow-card sm:grid-cols-2 lg:grid-cols-3">
         <div>
           <label className={lab} htmlFor="f-qual">Your qualification</label>
           <select id="f-qual" value={qual} onChange={(e) => setQual(e.target.value)} className={sel}>
@@ -135,20 +127,23 @@ export function FinderClient() {
           </select>
         </div>
         <label className="flex items-center gap-2 text-sm font-semibold text-ink sm:col-span-2 lg:col-span-2">
-          <input type="checkbox" checked={needHostel} onChange={(e) => setNeedHostel(e.target.checked)} /> I need a hostel
+          <input type="checkbox" checked={needHostel} onChange={(e) => setNeedHostel(e.target.checked)} className="h-4 w-4 accent-aqua-dark" /> I need a hostel
         </label>
-        <button onClick={() => setShow(true)} className="rounded-full bg-navy px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-dark">
-          Find matching colleges
+        <button
+          onClick={() => setShow(true)}
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-bold text-white shadow-card transition hover:-translate-y-0.5 hover:bg-navy-dark hover:shadow-lift"
+        >
+          <Search className="h-4 w-4" /> Find matching colleges
         </button>
       </div>
 
       {show && (
         <div className="mt-10">
-          <h2 className="font-heading text-xl font-extrabold text-navy">
+          <h2 className="font-heading text-2xl font-extrabold tracking-tight text-navy">
             {matches.length ? `${matches.length} matching college${matches.length === 1 ? "" : "s"}` : "No verified match yet"}
           </h2>
           {qual.includes("PCB") && course === "engineering" && (
-            <p className="mt-2 rounded-xl bg-lime-light/70 p-3 text-xs text-ink/80">
+            <p className="mt-3 rounded-xl2 border border-lime/40 bg-lime-light/70 p-3.5 text-xs leading-relaxed text-ink/80">
               Note: B.Tech generally requires Physics + Mathematics at 10+2 — with PCB, consider pharmacy, nursing, agriculture or B.Sc routes.
             </p>
           )}
@@ -157,18 +152,22 @@ export function FinderClient() {
               {matches.map(({ c, reasons }) => (
                 <div key={c.slug} className="grid gap-4 lg:grid-cols-[1fr_280px]">
                   <CollegeCard college={c} />
-                  <div className="rounded-2xl border border-line bg-lime-light/50 p-4">
-                    <p className="text-xs font-extrabold uppercase tracking-wide text-navy">Why it matches</p>
-                    <ul className="mt-2 space-y-1.5 text-xs text-ink/80">
-                      {reasons.slice(0, 5).map((r) => <li key={r}>✓ {r}</li>)}
-                      {marks && <li className="text-muted">Check the exact cutoff for {marks} with the admission office — cutoffs change yearly.</li>}
+                  <div className="rounded-xl2 border border-aqua/25 bg-aqua-light/60 p-4 shadow-soft">
+                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-aqua-dark">Why it matches</p>
+                    <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-ink/80">
+                      {reasons.slice(0, 5).map((r) => (
+                        <li key={r} className="flex items-start gap-1.5">
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-aqua-dark" aria-hidden="true" /> {r}
+                        </li>
+                      ))}
+                      {marks && <li className="pt-1 text-muted">Check the exact cutoff for {marks} with the admission office — cutoffs change yearly.</li>}
                     </ul>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="mt-4 rounded-xl border border-dashed border-line bg-white p-5 text-sm text-muted">
+            <p className="mt-4 rounded-xl2 border border-dashed border-line bg-white p-5 text-sm leading-relaxed text-muted">
               No verified institution matches all these filters yet — try widening the district or budget.
               Districts still under research are listed on the <Link href="/colleges" className="font-semibold text-navy underline">colleges page</Link>.
             </p>

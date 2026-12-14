@@ -39,9 +39,17 @@ export default async function CourseBranchPage({ params }: { params: Params }) {
   return (
     <>
       <WaContext value={`${branch.programmeName} ${branch.branchName}`} />
-      <section className="bg-navy-dark text-white">
-        <div className="mx-auto max-w-7xl px-5 py-10">
-          <nav className="text-xs text-white/50" aria-label="Breadcrumb">
+      <section className="relative overflow-hidden bg-navy-dark text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-45"
+          style={{
+            background:
+              "radial-gradient(55% 55% at 80% 15%, rgba(31,195,224,0.18), transparent 70%), radial-gradient(45% 45% at 10% 90%, rgba(180,229,26,0.12), transparent 70%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-5 py-12">
+          <nav className="text-xs text-white/45" aria-label="Breadcrumb">
             <Link href="/courses" className="hover:text-lime">Courses</Link> /{" "}
             <Link href={`/courses/${course.slug}`} className="hover:text-lime">{course.name.split(" (")[0]}</Link> / {branch.branchName}
           </nav>

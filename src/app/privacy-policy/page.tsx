@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PageHero } from "@/components/PageHero";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -9,17 +9,20 @@ export const metadata: Metadata = {
 };
 
 const H = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="mt-8 font-heading text-lg font-extrabold text-navy">{children}</h2>
+  <h2 className="mt-9 font-heading text-lg font-extrabold tracking-tight text-navy">{children}</h2>
 );
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-10 text-sm leading-relaxed text-ink/85">
-      <nav className="text-xs text-muted" aria-label="Breadcrumb">
-        <Link href="/" className="hover:underline">Home</Link> / Privacy Policy
-      </nav>
-      <h1 className="mt-2 font-heading text-3xl font-extrabold text-navy">Privacy Policy</h1>
-      <p className="mt-1 text-xs text-muted">Last updated: {SITE.lastVerified}</p>
+    <>
+      <PageHero
+        compact
+        eyebrow="Privacy"
+        title="Privacy Policy"
+        sub="No accounts, no registration, no analytics profiling and no lead database — you can browse every page of CampusRaahi anonymously."
+      />
+      <div className="mx-auto max-w-3xl px-5 py-12 text-sm leading-relaxed text-ink/85">
+        <p className="text-xs text-muted">Last updated: {SITE.lastVerified}</p>
 
       <H>What we collect — almost nothing</H>
       <p>
@@ -63,6 +66,7 @@ export default function PrivacyPage() {
         To correct or delete anything you&apos;ve shared with us, message +91 99057 53056 on WhatsApp
         and we&apos;ll do it promptly.
       </p>
-    </div>
+      </div>
+    </>
   );
 }

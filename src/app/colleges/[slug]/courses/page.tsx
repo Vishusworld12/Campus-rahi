@@ -30,20 +30,28 @@ export default async function CollegeCoursesPage({ params }: { params: Promise<{
   return (
     <>
       <WaContext value={`courses at ${c.shortName}`} />
-      <section className="bg-navy-dark text-white">
-        <div className="mx-auto max-w-7xl px-5 py-10">
-          <nav className="text-xs text-white/50" aria-label="Breadcrumb">
+      <section className="relative overflow-hidden bg-navy-dark text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-45"
+          style={{
+            background:
+              "radial-gradient(55% 55% at 80% 15%, rgba(31,195,224,0.18), transparent 70%), radial-gradient(45% 45% at 10% 90%, rgba(180,229,26,0.12), transparent 70%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-5 py-12">
+          <nav className="text-xs text-white/45" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-lime">Home</Link> /{" "}
             <Link href="/colleges" className="hover:text-lime">Colleges</Link> /{" "}
             <Link href={`/colleges/${c.slug}`} className="hover:text-lime">{c.shortName}</Link> / Courses
           </nav>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold">
+          <h1 className="mt-4 font-heading text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
             Courses at {c.shortName}
             {c.featured && (
               <span className="ml-3 align-middle rounded-full bg-lime px-2.5 py-1 text-[0.6rem] font-extrabold uppercase tracking-wider text-navy">Promoted</span>
             )}
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-white/70">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/70">
             {programmes.length} verified programme{programmes.length === 1 ? "" : "s"} from the official
             website — every branch and specialisation listed is one this institution actually offers.
             {c.verification && !c.verification.programmesComplete &&

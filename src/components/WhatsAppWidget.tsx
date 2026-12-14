@@ -74,7 +74,7 @@ export function WhatsAppWidget({ context }: { context?: string }) {
       <button
         onClick={() => setOpen(!open)}
         aria-label={open ? "Close WhatsApp help" : "Open WhatsApp help"}
-        className={`flex h-14 w-14 items-center justify-center rounded-full bg-wa text-white shadow-lg transition hover:scale-105 ${open ? "" : "wa-pulse"}`}
+        className={`flex h-14 w-14 items-center justify-center rounded-full bg-wa text-white shadow-card transition hover:scale-105 ${open ? "" : "wa-pulse"}`}
       >
         {open ? (
           <X className="h-6 w-6" />

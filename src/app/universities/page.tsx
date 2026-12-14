@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { GraduationCap } from "lucide-react";
 import { COLLEGES } from "@/data/colleges";
 import { CollegeCard } from "@/components/CollegeCard";
+import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Private Universities in Uttarakhand",
@@ -12,19 +13,27 @@ export const metadata: Metadata = {
 
 export default function UniversitiesPage() {
   const universities = COLLEGES.filter((c) => c.kind === "university");
+
   return (
-    <div className="mx-auto max-w-7xl px-5 py-10">
-      <nav className="text-xs text-muted" aria-label="Breadcrumb">
-        <Link href="/" className="hover:underline">Home</Link> / Universities
-      </nav>
-      <h1 className="mt-2 font-heading text-3xl font-extrabold text-navy">Private Universities in Uttarakhand</h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted">
-        {universities.length} verified private and deemed universities. CampusRaahi covers private
-        institutions only; every profile links its official website and social channels.
-      </p>
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {universities.map((c) => <CollegeCard key={c.slug} college={c} />)}
+    <>
+      <PageHero
+        eyebrow="Universities"
+        title="Private Universities in Uttarakhand"
+        sub="CampusRaahi covers private institutions only. Every profile links its official website and official social channels, and says plainly where a figure is still unverified."
+        crumbs={[{ label: "Colleges", href: "/colleges" }]}
+      >
+        <span className="inline-flex items-center gap-1.5 text-xs text-white/60">
+          <GraduationCap className="h-4 w-4 text-lime" /> {universities.length} verified private &amp; deemed universities
+        </span>
+      </PageHero>
+
+      <div className="mx-auto max-w-7xl px-5 py-12">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {universities.map((c) => (
+            <CollegeCard key={c.slug} college={c} />
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

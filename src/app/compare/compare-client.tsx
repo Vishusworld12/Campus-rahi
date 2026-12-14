@@ -23,32 +23,30 @@ export function CompareClient() {
   if (!ready) return <div className="mx-auto max-w-7xl px-5 py-16 text-sm text-muted">Loading your selections…</div>;
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-10">
-      <nav className="text-xs text-muted" aria-label="Breadcrumb">
-        <Link href="/" className="hover:underline">Home</Link> / Compare
-      </nav>
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-heading text-3xl font-extrabold text-navy">Compare Colleges</h1>
+    <div className="mx-auto max-w-7xl px-5 py-12">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-muted">
+          <b className="text-navy">{selected.length}</b> of {COMPARE_LIMIT} slots used
+        </p>
         {selected.length > 0 && (
-          <button onClick={clearCompare} className="text-sm font-semibold text-muted underline-offset-2 hover:underline">
+          <button onClick={clearCompare} className="text-sm font-semibold text-muted underline-offset-2 transition hover:text-navy hover:underline">
             Clear all
           </button>
         )}
       </div>
-      <p className="mt-2 text-sm text-muted">Up to {COMPARE_LIMIT} colleges side by side — no registration needed.</p>
 
       {selected.length === 0 ? (
-        <div className="mt-10 rounded-3xl border border-dashed border-line bg-white p-12 text-center">
+        <div className="mt-8 rounded-xl3 border border-dashed border-line bg-white p-12 text-center shadow-soft">
           <p className="font-heading text-lg font-bold text-navy">Nothing to compare yet</p>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted">
             Add colleges with the compare button on any college card, or pick from the list below.
           </p>
-          <button onClick={() => setAdding(true)} className="mt-5 rounded-full bg-navy px-6 py-3 text-sm font-bold text-white">
+          <button onClick={() => setAdding(true)} className="mt-5 rounded-full bg-navy px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-dark">
             + Add colleges
           </button>
         </div>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-white">
+        <div className="mt-6 overflow-x-auto rounded-xl2 border border-line bg-white shadow-card">
           <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>
               <tr>

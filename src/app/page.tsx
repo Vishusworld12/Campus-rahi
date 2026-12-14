@@ -100,7 +100,7 @@ export default function Home() {
             <Link
               key={c.slug}
               href={`/courses/${c.slug}`}
-              className="group flex items-center gap-3 rounded-2xl border border-line bg-white p-4 transition hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-md"
+              className="group flex items-center gap-3 rounded-2xl border border-line bg-white p-4 transition hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-card"
             >
               <span className="text-2xl" aria-hidden="true">{c.emoji}</span>
               <span>
@@ -151,7 +151,7 @@ export default function Home() {
             </div>
             <div className="flex flex-col gap-4">
               <PhotoCard title="Hostels & Mess" sourceLabel="official hostel page" sourceUrl="https://sudoon.ac.in/campus-life/hostel" />
-              <PhotoCard title="ShivaTech Fest & Clubs" sourceLabel="official Instagram" sourceUrl={FEATURED.socials.instagram!} tone="deep" />
+              <PhotoCard title="ShivaTech Fest & Clubs" sourceLabel="official Instagram" sourceUrl={FEATURED.socials.instagram!} />
             </div>
           </div>
         </div>
@@ -220,7 +220,7 @@ export default function Home() {
             { v: "₹58 LPA", k: "Highest 2024-25 (A)", c: "DIT University" },
             { v: "95%*", k: "Placement record (U)", c: "Shivalik University · Promoted" },
           ].map((x) => (
-            <div key={x.c} className="rounded-2xl border-t-4 border-lime bg-white p-5 shadow-sm">
+            <div key={x.c} className="rounded-2xl border-t-4 border-lime bg-white p-5 shadow-soft">
               <p className="font-heading text-2xl font-extrabold text-navy">{x.v}</p>
               <p className="text-xs text-muted">{x.k}</p>
               <p className="mt-2 text-sm font-bold text-ink">{x.c}</p>

@@ -38,7 +38,9 @@ const SECTIONS = [
 ] as const;
 
 const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
-  <h2 id={id} className="scroll-mt-36 font-heading text-2xl font-extrabold text-navy">{children}</h2>
+  <h2 id={id} className="scroll-mt-36 font-heading text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
+    {children}
+  </h2>
 );
 
 export default async function CollegePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -74,19 +76,27 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero band */}
-      <section className="bg-navy-dark text-white">
-        <div className="mx-auto max-w-7xl px-5 py-12">
-          <nav className="text-xs text-white/50" aria-label="Breadcrumb">
+      <section className="relative overflow-hidden bg-navy-dark text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-45"
+          style={{
+            background:
+              "radial-gradient(55% 55% at 80% 15%, rgba(31,195,224,0.18), transparent 70%), radial-gradient(45% 45% at 10% 90%, rgba(180,229,26,0.12), transparent 70%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-5 py-14">
+          <nav className="text-xs text-white/45" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-lime">Home</Link> / <Link href="/colleges" className="hover:text-lime">Colleges</Link> / {c.shortName}
           </nav>
-          <div className="mt-4 flex flex-wrap items-start justify-between gap-6">
+          <div className="mt-5 flex flex-wrap items-start justify-between gap-6">
             <div className="max-w-2xl">
               {c.featured && (
                 <span className="mb-2 inline-block rounded-full bg-lime px-3 py-1 text-[0.65rem] font-extrabold uppercase tracking-wider text-navy">
                   Featured Partner · Promoted listing
                 </span>
               )}
-              <h1 className="font-heading text-3xl font-extrabold sm:text-4xl">{c.name}</h1>
+              <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{c.name}</h1>
               <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/70">
                 <span className="flex items-center gap-1"><MapPin className="h-4 w-4 text-lime" /> {c.city}, {c.district} district</span>
                 <span>{c.type}</span>
@@ -120,10 +130,14 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
         </div>
 
         {/* Sticky section nav */}
-        <div className="sticky top-20 z-30 border-t border-white/10 bg-navy-dark/95 backdrop-blur">
+        <div className="sticky top-20 z-30 border-t border-white/10 bg-navy-dark/95 backdrop-blur-md">
           <div className="no-scrollbar mx-auto flex max-w-7xl gap-1 overflow-x-auto px-5">
             {SECTIONS.map(([id, label]) => (
-              <a key={id} href={`#${id}`} className="whitespace-nowrap px-3 py-3 text-xs font-bold text-white/70 transition hover:text-lime">
+              <a
+                key={id}
+                href={`#${id}`}
+                className="whitespace-nowrap border-b-2 border-transparent px-3 py-3 text-xs font-bold text-white/70 transition hover:border-lime hover:text-lime"
+              >
                 {label}
               </a>
             ))}
@@ -137,23 +151,39 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
           <section>
             <H2 id="overview">Overview</H2>
             <p className="mt-3 text-sm leading-relaxed text-ink/85">{c.overview}</p>
-            {c.establishedNote && <p className="mt-3 rounded-xl bg-lime-light/60 p-3 text-xs text-ink/70">{c.establishedNote}</p>}
+            {c.establishedNote && (
+              <p className="mt-4 rounded-xl2 border border-lime/40 bg-lime-light/60 p-3.5 text-xs leading-relaxed text-ink/70">
+                {c.establishedNote}
+              </p>
+            )}
             {c.approvalsNote && <p className="mt-2 text-xs text-muted">{c.approvalsNote}</p>}
 
             {/* Gallery — authorised media only */}
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              <PhotoCard title="Campus & Buildings" sourceLabel={c.galleryUrl ? "official gallery" : "official website"} sourceUrl={c.galleryUrl ?? c.website} />
-              <PhotoCard title="Labs & Classrooms" sourceLabel="official website" sourceUrl={c.website} tone="deep" />
+              <PhotoCard
+                title={c.photo ? c.shortName : "Campus & Buildings"}
+                sourceLabel={c.galleryUrl ? "official gallery" : "official website"}
+                sourceUrl={c.galleryUrl ?? c.website}
+                src={c.photo?.src}
+                alt={c.photo?.alt}
+                credit={c.photo?.credit}
+                creditUrl={c.photo?.creditUrl}
+              />
+              <PhotoCard title="Labs & Classrooms" sourceLabel="official website" sourceUrl={c.website} />
               <PhotoCard
                 title="Student Life"
                 sourceLabel={c.socials.instagram ? "official Instagram" : "official website"}
                 sourceUrl={c.socials.instagram ?? c.website}
-                tone="lime"
               />
             </div>
-            <p className="mt-2 text-xs text-muted">
-              Photo policy: we publish only genuine, authorised photographs of the correct institution —
-              never stock or AI images. Until authorisation is confirmed, these cards link to official media.
+            <p className="mt-3 text-xs leading-relaxed text-muted">
+              Photo policy: we publish a photograph only when it genuinely depicts this institution and we
+              hold the right to use it — an authorisation from the institution, or a free licence such as
+              CC BY / CC0, credited on the image. Never stock photos, never AI images, never a photograph
+              of a different campus.{" "}
+              {c.photo
+                ? `The photograph above is published under ${c.photo.licence} and archived with its licence page.`
+                : "No such photograph is available for this institution yet, so the panels below link to its official media instead."}
             </p>
           </section>
 
@@ -166,14 +196,14 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
               return (
                 <>
                   <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    <div className="rounded-2xl bg-navy p-4 text-white">
+                    <div className="rounded-xl2 bg-navy p-4 text-white shadow-card">
                       <p className="font-heading text-2xl font-extrabold text-lime">{ps.length}</p>
-                      <p className="text-xs text-white/70">Verified programmes</p>
+                      <p className="mt-0.5 text-xs text-white/70">Verified programmes</p>
                     </div>
                     {(["UG", "PG", "Integrated"] as const).filter((l) => lc[l]).map((l) => (
-                      <div key={l} className="rounded-2xl border border-line bg-white p-4">
+                      <div key={l} className="rounded-xl2 border border-line bg-white p-4 shadow-soft">
                         <p className="font-heading text-2xl font-extrabold text-navy">{lc[l]}</p>
-                        <p className="text-xs text-muted">{l === "UG" ? "Undergraduate" : l === "PG" ? "Postgraduate" : "Integrated"}</p>
+                        <p className="mt-0.5 text-xs text-muted">{l === "UG" ? "Undergraduate" : l === "PG" ? "Postgraduate" : "Integrated"}</p>
                       </div>
                     ))}
                   </div>
@@ -182,11 +212,11 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
                       <Link
                         key={p.slug}
                         href={`/colleges/${c.slug}/courses/${p.slug}`}
-                        className="block rounded-2xl border border-line bg-white p-4 transition hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-md"
+                        className="block rounded-xl2 border border-line bg-white p-4 shadow-soft transition hover:-translate-y-0.5 hover:border-aqua/40 hover:shadow-card"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <p className="font-heading text-sm font-bold text-navy">{p.name}</p>
-                          <span className="rounded-full bg-lime-light px-2.5 py-0.5 text-[0.65rem] font-bold text-navy">{p.level} · {p.duration ?? "—"}</span>
+                          <span className="rounded-full border border-aqua/20 bg-aqua-light px-2.5 py-0.5 text-[0.65rem] font-bold text-aqua-dark">{p.level} · {p.duration ?? "—"}</span>
                         </div>
                         {p.branches.length > 0 && (
                           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -201,12 +231,12 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
                   </div>
                   <Link
                     href={`/colleges/${c.slug}/courses`}
-                    className="mt-4 inline-block rounded-full bg-navy px-6 py-2.5 text-sm font-bold text-white transition hover:bg-navy-dark"
+                    className="mt-5 inline-block rounded-full bg-navy px-6 py-2.5 text-sm font-bold text-white shadow-card transition hover:-translate-y-0.5 hover:bg-navy-dark hover:shadow-lift"
                   >
                     Explore all {ps.length} programmes, branches &amp; specialisations →
                   </Link>
                   {c.verification && !c.verification.programmesComplete && (
-                    <p className="mt-3 rounded-xl bg-lime-light/60 p-3 text-xs text-ink/70">
+                    <p className="mt-4 rounded-xl2 border border-lime/40 bg-lime-light/60 p-3.5 text-xs leading-relaxed text-ink/70">
                       Catalogue status: flagship programmes verified; the complete official programme list for
                       this institution is still being researched — more courses will appear as they&apos;re verified.
                     </p>
@@ -222,7 +252,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
             {getProgrammes(c.slug).some((p) => p.annualFee) ? (
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {getProgrammes(c.slug).filter((p) => p.annualFee).map((p) => (
-                  <Link key={p.slug} href={`/colleges/${c.slug}/courses/${p.slug}`} className="rounded-2xl border border-line bg-white p-4 transition hover:border-navy/40">
+                  <Link key={p.slug} href={`/colleges/${c.slug}/courses/${p.slug}`} className="rounded-xl2 border border-line bg-white p-4 shadow-soft transition hover:-translate-y-0.5 hover:border-aqua/40 hover:shadow-card">
                     <p className="text-sm font-bold text-navy">{p.name}</p>
                     <p className="mt-1 font-heading text-lg font-extrabold text-ink">{p.annualFee}<span className="text-xs font-semibold text-muted"> /year</span></p>
                     <p className="text-[0.65rem] uppercase tracking-wide text-muted">
@@ -232,7 +262,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
                 ))}
               </div>
             ) : (
-              <p className="mt-3 rounded-xl border border-dashed border-line bg-white p-4 text-sm text-muted">
+              <p className="mt-4 rounded-xl2 border border-dashed border-line bg-white p-4 text-sm leading-relaxed text-muted">
                 Fee information not yet verified — confirm with the official admission office. We don&apos;t
                 publish guessed figures.
               </p>
@@ -246,7 +276,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
             {c.placements.stats.length ? (
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {c.placements.stats.map((s) => (
-                  <div key={s.label} className="rounded-2xl border-t-4 border-lime bg-white p-4 shadow-sm">
+                  <div key={s.label} className="rounded-xl2 border border-line border-t-4 border-t-lime bg-white p-4 shadow-soft transition hover:shadow-card">
                     <p className="font-heading text-xl font-extrabold text-navy">{s.value}</p>
                     <p className="text-xs font-semibold text-ink">{s.label}</p>
                     <p className="mt-1 text-[0.65rem] uppercase tracking-wide text-muted">
@@ -257,7 +287,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
                 ))}
               </div>
             ) : (
-              <p className="mt-3 rounded-xl border border-dashed border-line bg-white p-4 text-sm text-muted">
+              <p className="mt-4 rounded-xl2 border border-dashed border-line bg-white p-4 text-sm leading-relaxed text-muted">
                 This institution does not publish verified placement statistics — we show none rather than
                 invent them. Ask the placement cell for the official branch-wise report.
               </p>
@@ -267,7 +297,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
                 <h3 className="mt-5 text-sm font-bold text-navy">Recruiters named on official pages</h3>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {c.placements.recruiters.map((r) => (
-                    <span key={r} className="rounded-xl border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink">{r}</span>
+                    <span key={r} className="rounded-xl2 border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink shadow-soft">{r}</span>
                   ))}
                 </div>
               </>
@@ -284,8 +314,8 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
             <H2 id="facilities">Infrastructure &amp; Facilities</H2>
             <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
               {c.facilities.map((f) => (
-                <li key={f} className="flex items-start gap-2 rounded-xl border border-line bg-white p-3 text-sm text-ink/85">
-                  <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-lime brightness-75" /> {f}
+                <li key={f} className="flex items-start gap-2 rounded-xl2 border border-line bg-white p-3.5 text-sm leading-relaxed text-ink/85 shadow-soft transition hover:border-aqua/40">
+                  <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-aqua-dark" /> {f}
                 </li>
               ))}
             </ul>
@@ -295,7 +325,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
           <section>
             <H2 id="hostel">Hostel</H2>
             {c.hostel.available ? (
-              <div className="mt-4 rounded-2xl border border-line bg-white p-5">
+              <div className="mt-4 rounded-xl2 border border-line bg-white p-5 shadow-soft">
                 {c.hostel.fees && <p className="font-heading text-lg font-extrabold text-navy">{c.hostel.fees}</p>}
                 <p className="mt-2 text-sm leading-relaxed text-ink/85">{c.hostel.detail}</p>
               </div>
@@ -310,7 +340,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
             {c.campusLife?.length ? (
               <ul className="mt-4 space-y-2.5">
                 {c.campusLife.map((x) => (
-                  <li key={x} className="rounded-xl bg-lime-light/50 p-3 text-sm text-ink/85">🎉 {x}</li>
+                  <li key={x} className="rounded-xl2 border border-lime/30 bg-lime-light/50 p-3.5 text-sm leading-relaxed text-ink/85">{x}</li>
                 ))}
               </ul>
             ) : (
@@ -320,7 +350,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
               </p>
             )}
             {c.socials.instagram && (
-              <a href={c.socials.instagram} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-xs font-bold text-navy transition hover:border-navy">
+              <a href={c.socials.instagram} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-xs font-bold text-navy shadow-soft transition hover:border-aqua hover:text-aqua-dark">
                 <Camera className="h-3.5 w-3.5" /> Recent highlights on official Instagram <ExternalLink className="h-3 w-3" />
               </a>
             )}
@@ -332,7 +362,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
             {c.admissionProcess?.length ? (
               <ol className="mt-4 space-y-3">
                 {c.admissionProcess.map((s, i) => (
-                  <li key={s} className="flex gap-3 rounded-xl border border-line bg-white p-4 text-sm text-ink/85">
+                  <li key={s} className="flex gap-3 rounded-xl2 border border-line bg-white p-4 text-sm leading-relaxed text-ink/85 shadow-soft">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lime font-heading text-xs font-extrabold text-navy">{i + 1}</span>
                     {s}
                   </li>
@@ -349,7 +379,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
                 <h3 className="mt-6 text-sm font-bold text-navy">Scholarships</h3>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {c.scholarships.map((s) => (
-                    <span key={s} className="rounded-full bg-lime-light px-3 py-1.5 text-xs font-semibold text-navy">{s}</span>
+                    <span key={s} className="rounded-full border border-lime/40 bg-lime-light px-3 py-1.5 text-xs font-semibold text-navy">{s}</span>
                   ))}
                 </div>
                 <p className="mt-2 text-xs text-muted">Confirm current scholarship terms with the admission office.</p>
@@ -358,7 +388,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
           </section>
 
           {/* Honesty block */}
-          <section className="rounded-2xl border border-line bg-white p-5 text-xs leading-relaxed text-muted">
+          <section className="rounded-xl2 border border-line bg-white p-5 text-xs leading-relaxed text-muted shadow-soft">
             <p className="font-heading text-sm font-bold text-navy">Transparency</p>
             <p className="mt-1">
               Researched from {c.website} and official social channels · Last verified {c.lastVerified} ·
@@ -379,10 +409,10 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
           {/* Similar */}
           {similar.length > 0 && (
             <section>
-              <h2 className="font-heading text-2xl font-extrabold text-navy">Similar Institutions</h2>
+              <h2 className="font-heading text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">Similar Institutions</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 {similar.map((s) => (
-                  <Link key={s.slug} href={`/colleges/${s.slug}`} className="rounded-2xl border border-line bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-md">
+                  <Link key={s.slug} href={`/colleges/${s.slug}`} className="rounded-xl2 border border-line bg-white p-4 shadow-soft transition hover:-translate-y-0.5 hover:border-aqua/40 hover:shadow-card">
                     <p className="font-heading text-sm font-bold text-navy">{s.shortName}</p>
                     <p className="mt-1 text-xs text-muted">{s.city} · {s.type}</p>
                   </Link>
@@ -394,7 +424,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
 
         {/* Sidebar */}
         <aside className="space-y-5 lg:sticky lg:top-36 lg:self-start">
-          <div className="rounded-2xl border border-line bg-white p-5 text-sm">
+          <div className="rounded-xl2 border border-line bg-white p-5 text-sm shadow-card">
             <p className="font-heading font-bold text-navy">At a glance</p>
             <dl className="mt-3 space-y-2 text-xs">
               <div className="flex justify-between gap-3"><dt className="text-muted">Type</dt><dd className="font-semibold text-right">{c.type}</dd></div>
@@ -404,7 +434,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
               <div className="flex justify-between gap-3"><dt className="text-muted">Hostel</dt><dd className="font-semibold text-right">{c.hostel.available ? "Available" : "Not verified"}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-muted">Last verified</dt><dd className="font-semibold text-right">{c.lastVerified}</dd></div>
             </dl>
-            <a href={c.website} target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-1.5 rounded-full border border-navy px-4 py-2 text-xs font-bold text-navy transition hover:bg-navy hover:text-white">
+            <a href={c.website} target="_blank" rel="noopener noreferrer" className="mt-5 flex items-center justify-center gap-1.5 rounded-full border border-navy px-4 py-2 text-xs font-bold text-navy transition hover:bg-navy hover:text-white">
               Official website <ExternalLink className="h-3 w-3" />
             </a>
           </div>

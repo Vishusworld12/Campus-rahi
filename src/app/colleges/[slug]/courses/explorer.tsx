@@ -48,7 +48,7 @@ export function CourseExplorer({
   return (
     <div className="mx-auto max-w-5xl px-5 py-10">
       {/* Search within this college */}
-      <div className="flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-sm focus-within:border-navy/40">
+      <div className="flex items-center gap-3 rounded-xl2 border border-line bg-white px-4 py-3 shadow-soft transition focus-within:border-aqua focus-within:ring-2 focus-within:ring-aqua/25">
         <Search className="h-4 w-4 shrink-0 text-muted" />
         <input
           value={q}
@@ -67,7 +67,7 @@ export function CourseExplorer({
             role="tab"
             aria-selected={level === l.id}
             onClick={() => setLevel(l.id)}
-            className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition ${level === l.id ? "bg-navy text-white" : "border border-line bg-white text-muted hover:text-navy"}`}
+            className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition ${level === l.id ? "bg-navy text-white shadow-soft" : "border border-line bg-white text-muted hover:border-aqua/50 hover:text-aqua-dark"}`}
           >
             {l.label}
           </button>
@@ -77,7 +77,7 @@ export function CourseExplorer({
             value={school}
             onChange={(e) => setSchool(e.target.value)}
             aria-label="Filter by school"
-            className="ml-auto rounded-full border border-line bg-white px-3 py-2 text-xs font-semibold"
+            className="ml-auto rounded-full border border-line bg-white px-3 py-2 text-xs font-semibold transition focus:border-aqua focus:outline-none focus:ring-2 focus:ring-aqua/25"
           >
             <option value="">All schools</option>
             {schools.map((s) => <option key={s}>{s}</option>)}
@@ -95,26 +95,29 @@ export function CourseExplorer({
         {results.map((p) => {
           const expanded = open === p.slug;
           return (
-            <div key={p.slug} className="overflow-hidden rounded-2xl border border-line bg-white">
+            <div
+              key={p.slug}
+              className={`overflow-hidden rounded-xl2 border bg-white transition ${expanded ? "border-aqua/40 shadow-card" : "border-line shadow-soft hover:border-aqua/30"}`}
+            >
               <button
                 onClick={() => setOpen(expanded ? null : p.slug)}
                 aria-expanded={expanded}
-                className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left"
+                className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left transition hover:bg-bg/60"
               >
                 <span>
                   <span className="font-heading text-base font-bold text-navy">{p.name}</span>
-                  <span className="mt-0.5 block text-xs text-muted">
+                  <span className="mt-1 block text-xs leading-relaxed text-muted">
                     {p.level} · {p.duration ?? "duration not published"}{p.school ? ` · ${p.school}` : ""}
                     {p.annualFee ? ` · ${p.annualFee}/yr ${p.feeSource === "official" ? "(official)" : "(approx.)"}` : ""}
                   </span>
                 </span>
-                <ChevronDown className={`h-4 w-4 shrink-0 text-muted transition-transform ${expanded ? "rotate-180" : ""}`} />
+                <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${expanded ? "rotate-180 text-aqua-dark" : "text-muted"}`} />
               </button>
               {expanded && (
                 <div className="border-t border-line px-5 py-4">
                   {p.branches.length > 0 ? (
                     <>
-                      <p className="text-xs font-bold uppercase tracking-wide text-muted">
+                      <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.14em] text-aqua-dark">
                         Branches &amp; specialisations offered here
                       </p>
                       <div className="mt-2 flex flex-wrap gap-2">
@@ -122,7 +125,7 @@ export function CourseExplorer({
                           <Link
                             key={b.slug}
                             href={`/colleges/${college.slug}/courses/${p.slug}/${b.slug}`}
-                            className="rounded-full bg-lime-light px-3.5 py-1.5 text-xs font-semibold text-navy transition hover:bg-lime/50"
+                            className="rounded-full border border-aqua/20 bg-aqua-light px-3.5 py-1.5 text-xs font-semibold text-aqua-dark transition hover:border-aqua hover:bg-aqua/15"
                           >
                             {b.name} →
                           </Link>
@@ -134,7 +137,11 @@ export function CourseExplorer({
                       No separate branches listed on the official site for this programme.
                     </p>
                   )}
-                  {p.eligibility && <p className="mt-3 text-xs text-ink/75"><b>Eligibility:</b> {p.eligibility}</p>}
+                  {p.eligibility && (
+                    <p className="mt-3 text-xs leading-relaxed text-ink/75">
+                      <b className="text-navy">Eligibility:</b> {p.eligibility}
+                    </p>
+                  )}
                   <Link
                     href={`/colleges/${college.slug}/courses/${p.slug}`}
                     className="mt-4 inline-block rounded-full bg-navy px-5 py-2 text-xs font-bold text-white transition hover:bg-navy-dark"
@@ -147,7 +154,7 @@ export function CourseExplorer({
           );
         })}
         {results.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-line bg-white p-8 text-center text-sm text-muted">
+          <div className="rounded-xl2 border border-dashed border-line bg-white p-8 text-center text-sm leading-relaxed text-muted shadow-soft">
             No programme matches — try a different term or switch tabs.{" "}
             <button onClick={() => { setQ(""); setLevel("all"); setSchool(""); }} className="font-semibold text-navy underline">
               Clear filters

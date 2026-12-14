@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, MessageCircle } from "lucide-react";
 import { COLLEGES, getCollege } from "@/data/colleges";
 import { getProgrammes, getProgramme } from "@/data/programmes";
 import { SupportCard } from "@/components/SupportCard";
 import { WaContext } from "@/components/WaContext";
+import { SubHead } from "@/components/PageHero";
 import { waLink } from "@/lib/wa";
 
 type Params = Promise<{ slug: string; programmeSlug: string }>;
@@ -29,9 +30,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 const Fact = ({ k, v }: { k: string; v: string }) => (
-  <div className="rounded-2xl border border-line bg-white p-4">
-    <p className="text-[0.65rem] font-bold uppercase tracking-wide text-muted">{k}</p>
-    <p className="mt-1 text-sm font-semibold text-ink">{v}</p>
+  <div className="rounded-xl2 border border-line bg-white p-4 shadow-soft transition hover:border-aqua/40">
+    <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-aqua-dark">{k}</p>
+    <p className="mt-1.5 text-sm font-semibold leading-snug text-ink">{v}</p>
   </div>
 );
 
@@ -46,15 +47,26 @@ export default async function ProgrammePage({ params }: { params: Params }) {
   return (
     <>
       <WaContext value={`${p.name} at ${c.shortName}`} />
-      <section className="bg-navy-dark text-white">
-        <div className="mx-auto max-w-7xl px-5 py-10">
-          <nav className="text-xs text-white/50" aria-label="Breadcrumb">
+      <section className="relative overflow-hidden bg-navy-dark text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-45"
+          style={{
+            background:
+              "radial-gradient(55% 55% at 80% 15%, rgba(31,195,224,0.18), transparent 70%), radial-gradient(45% 45% at 10% 90%, rgba(180,229,26,0.12), transparent 70%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-5 py-12">
+          <nav className="text-xs text-white/45" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-lime">Home</Link> /{" "}
             <Link href={`/colleges/${c.slug}`} className="hover:text-lime">{c.shortName}</Link> /{" "}
             <Link href={`/colleges/${c.slug}/courses`} className="hover:text-lime">Courses</Link> / {p.name}
           </nav>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold">{p.name}</h1>
-          <p className="mt-1 text-sm text-white/70">
+          <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.18em] text-lime">
+            {p.level === "UG" ? "Undergraduate programme" : p.level === "PG" ? "Postgraduate programme" : p.level + " programme"}
+          </p>
+          <h1 className="mt-2 font-heading text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{p.name}</h1>
+          <p className="mt-2 text-sm text-white/70">
             at <Link href={`/colleges/${c.slug}`} className="font-semibold text-lime hover:underline">{c.name}</Link>
             {c.featured && <span className="ml-2 rounded-full bg-lime px-2 py-0.5 text-[0.55rem] font-extrabold uppercase text-navy">Promoted</span>}
           </p>
@@ -74,8 +86,8 @@ export default async function ProgrammePage({ params }: { params: Params }) {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-extrabold text-navy">Eligibility &amp; Admission</h2>
-            <div className="mt-3 rounded-2xl border border-line bg-white p-5 text-sm leading-relaxed text-ink/85">
+            <SubHead>Eligibility &amp; Admission</SubHead>
+            <div className="mt-4 rounded-xl2 border border-line bg-white p-5 text-sm leading-relaxed text-ink/85 shadow-soft">
               <p><b>Eligibility:</b> {p.eligibility ?? "Eligibility criteria not yet verified — confirm with the official admission office."}</p>
               {p.entrance && <p className="mt-2"><b>Entrance:</b> {p.entrance}</p>}
               {c.admissionProcess?.length ? (
@@ -87,9 +99,9 @@ export default async function ProgrammePage({ params }: { params: Params }) {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-extrabold text-navy">Fees</h2>
+            <SubHead>Fees</SubHead>
             {p.annualFee ? (
-              <div className="mt-3 rounded-2xl border-t-4 border-lime bg-white p-5 shadow-sm">
+              <div className="mt-4 rounded-xl2 border border-line border-t-4 border-t-lime bg-white p-5 shadow-card">
                 <p className="font-heading text-2xl font-extrabold text-navy">{p.annualFee} <span className="text-sm font-semibold text-muted">/ year</span></p>
                 {p.totalFee && <p className="mt-1 text-sm text-ink/80">Total programme: {p.totalFee}</p>}
                 <p className="mt-1 text-[0.65rem] uppercase tracking-wide text-muted">
@@ -98,7 +110,7 @@ export default async function ProgrammePage({ params }: { params: Params }) {
                 {(p.feeNote ?? c.feesNote) && <p className="mt-2 text-xs text-muted">{p.feeNote ?? c.feesNote}</p>}
               </div>
             ) : (
-              <p className="mt-3 rounded-xl border border-dashed border-line bg-white p-4 text-sm text-muted">
+              <p className="mt-4 rounded-xl2 border border-dashed border-line bg-white p-4 text-sm leading-relaxed text-muted">
                 Fee information not yet verified for this programme.
               </p>
             )}
@@ -106,13 +118,13 @@ export default async function ProgrammePage({ params }: { params: Params }) {
 
           {p.branches.length > 0 && (
             <section>
-              <h2 className="font-heading text-xl font-extrabold text-navy">Branches &amp; specialisations at {c.shortName}</h2>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <SubHead>Branches &amp; specialisations at {c.shortName}</SubHead>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {p.branches.map((b) => (
                   <Link
                     key={b.slug}
                     href={`/colleges/${c.slug}/courses/${p.slug}/${b.slug}`}
-                    className="rounded-2xl border border-line bg-white p-4 transition hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-md"
+                    className="rounded-xl2 border border-line bg-white p-4 shadow-soft transition hover:-translate-y-0.5 hover:border-aqua/40 hover:shadow-card"
                   >
                     <p className="font-heading text-sm font-bold text-navy">{b.name}</p>
                     {b.note && <p className="mt-1 text-xs text-muted">{b.note}</p>}
@@ -124,13 +136,13 @@ export default async function ProgrammePage({ params }: { params: Params }) {
 
           {p.careers?.length ? (
             <section>
-              <h2 className="font-heading text-xl font-extrabold text-navy">Career opportunities</h2>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <SubHead>Career opportunities</SubHead>
+              <div className="mt-4 flex flex-wrap gap-2">
                 {p.careers.map((x) => (
-                  <span key={x} className="rounded-full bg-lime-light px-3.5 py-1.5 text-xs font-semibold text-navy">{x}</span>
+                  <span key={x} className="rounded-full border border-aqua/20 bg-aqua-light px-3.5 py-1.5 text-xs font-semibold text-aqua-dark">{x}</span>
                 ))}
               </div>
-              <p className="mt-2 text-xs text-muted">
+              <p className="mt-3 text-xs leading-relaxed text-muted">
                 These are typical career paths for the qualification — see the college&apos;s{" "}
                 <Link href={`/colleges/${c.slug}#placements`} className="font-semibold text-navy underline">placement section</Link>{" "}
                 for this institution&apos;s actual verified outcomes.
@@ -139,7 +151,7 @@ export default async function ProgrammePage({ params }: { params: Params }) {
           ) : null}
 
           {(p.note || c.scholarships?.length) && (
-            <section className="rounded-2xl bg-lime-light/60 p-5 text-sm text-ink/80">
+            <section className="rounded-xl2 border border-lime/40 bg-lime-light/60 p-5 text-sm leading-relaxed text-ink/80">
               {p.note && <p>{p.note}</p>}
               {c.scholarships?.length ? (
                 <p className={p.note ? "mt-2" : ""}>
@@ -149,7 +161,7 @@ export default async function ProgrammePage({ params }: { params: Params }) {
             </section>
           )}
 
-          <section className="rounded-2xl border border-line bg-white p-5 text-xs text-muted">
+          <section className="rounded-xl2 border border-line bg-white p-5 text-xs leading-relaxed text-muted">
             Verified from {p.sourceUrl ? <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-navy underline">the official page <ExternalLink className="inline h-3 w-3" /></a> : "the official website"} · Last verified {c.lastVerified} · CampusRaahi is independent — confirm final details with the official admission office.
           </section>
         </div>
@@ -159,9 +171,9 @@ export default async function ProgrammePage({ params }: { params: Params }) {
             href={waLink(waMsg)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-full bg-wa px-4 py-3 text-sm font-bold text-white transition hover:brightness-110"
+            className="flex items-center justify-center gap-2 rounded-full bg-wa px-4 py-3 text-sm font-bold text-white shadow-card transition hover:-translate-y-0.5 hover:brightness-105"
           >
-            💬 Ask about this course on WhatsApp
+            <MessageCircle className="h-4 w-4" /> Ask about this course on WhatsApp
           </a>
           <SupportCard context={`${p.name} at ${c.shortName}`} />
         </aside>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHero } from "@/components/PageHero";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,12 +11,15 @@ export const metadata: Metadata = {
 
 export default function DisclaimerPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-10 text-sm leading-relaxed text-ink/85">
-      <nav className="text-xs text-muted" aria-label="Breadcrumb">
-        <Link href="/" className="hover:underline">Home</Link> / Disclaimer
-      </nav>
-      <h1 className="mt-2 font-heading text-3xl font-extrabold text-navy">Disclaimer</h1>
-      <p className="mt-1 text-xs text-muted">Last updated: {SITE.lastVerified}</p>
+    <>
+      <PageHero
+        compact
+        eyebrow="Legal"
+        title="Disclaimer"
+        sub="What we verify, what we label, and where our information stops — including promoted listings and our campus-photo policy."
+      />
+      <div className="mx-auto max-w-3xl px-5 py-12 text-sm leading-relaxed text-ink/85">
+        <p className="text-xs text-muted">Last updated: {SITE.lastVerified}</p>
 
       <ul className="mt-6 space-y-4">
         <li><b>Independent platform.</b> {SITE.name} is not the official website of any college or university and is not affiliated with any government body. All college names, logos and trademarks belong to their respective institutions.</li>
@@ -30,6 +34,7 @@ export default function DisclaimerPage() {
         See also the <Link href="/terms-and-conditions" className="font-semibold text-navy underline">Terms &amp; Conditions</Link> and{" "}
         <Link href="/privacy-policy" className="font-semibold text-navy underline">Privacy Policy</Link>.
       </p>
-    </div>
+      </div>
+    </>
   );
 }
