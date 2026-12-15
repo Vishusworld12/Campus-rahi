@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Building2, MapPin, ShieldCheck } from "lucide-react";
 import { COLLEGES, coverage } from "@/data/colleges";
 import { PageHero } from "@/components/PageHero";
@@ -35,9 +34,7 @@ export default function CollegesPage() {
         </div>
       </PageHero>
 
-      <Suspense>
-        <CollegeDirectory />
-      </Suspense>
+      <CollegeDirectory />
     </>
   );
 }

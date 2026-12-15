@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { LayoutGrid, List, SlidersHorizontal, X, GitCompareArrows } from "lucide-react";
 import { COLLEGES, DISTRICTS, coverage } from "@/data/colleges";
 import { COURSES } from "@/data/courses";
@@ -18,19 +17,49 @@ const SORTS = [
   { id: "established", label: "Oldest first" },
 ] as const;
 
+/**
+ * The directory's filters arrive in the URL (?district=…, ?kind=university).
+ *
+ * They are read through useSyncExternalStore rather than useSearchParams
+ * because useSearchParams reads during render, which makes Next skip
+ * prerendering this subtree in a static export. That left /colleges shipping
+ * nothing but its heading — no institutions, no photos, no links — until
+ * JavaScript had downloaded and run. Search engines saw an empty directory,
+ * and so did anyone on a slow connection.
+ *
+ * The server snapshot is an empty query, so the server and the first client
+ * render both produce the full unfiltered list; any URL filter applies once
+ * React takes over.
+ */
+function subscribe(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
+
+function useUrlFilters() {
+  const search = useSyncExternalStore(subscribe, () => window.location.search, () => "");
+  return useMemo(() => new URLSearchParams(search), [search]);
+}
+
 export function CollegeDirectory() {
-  const params = useSearchParams();
-  const [q, setQ] = useState(params.get("q") ?? "");
-  const [district, setDistrict] = useState(params.get("district") ?? "");
-  const [type, setType] = useState(params.get("type") ?? "");
-  const [stream, setStream] = useState(params.get("stream") ?? "");
+  const urlFilters = useUrlFilters();
+  // null means "not touched yet", so the URL still decides.
+  const [qEdit, setQ] = useState<string | null>(null);
+  const [districtEdit, setDistrict] = useState<string | null>(null);
+  const [typeEdit, setType] = useState<string | null>(null);
+  const [streamEdit, setStream] = useState<string | null>(null);
+
+  const q = qEdit ?? urlFilters.get("q") ?? "";
+  const district = districtEdit ?? urlFilters.get("district") ?? "";
+  const type = typeEdit ?? urlFilters.get("type") ?? "";
+  const stream = streamEdit ?? urlFilters.get("stream") ?? "";
+  const kind = urlFilters.get("kind");
   const [hostel, setHostel] = useState(false);
   const [sort, setSort] = useState<string>("featured");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [drawer, setDrawer] = useState(false);
   const { compare, clearCompare } = useStore();
 
-  const kind = params.get("kind");
 
   const results = useMemo(() => {
     let list = COLLEGES.filter((c) => {
