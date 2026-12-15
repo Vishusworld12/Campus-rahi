@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { ArrowRight, ChevronDown, Search } from "lucide-react";
 import type { Programme, ProgrammeLevel } from "@/data/types";
 
 const LEVELS: { id: ProgrammeLevel | "all"; label: string }[] = [
@@ -125,9 +125,10 @@ export function CourseExplorer({
                           <Link
                             key={b.slug}
                             href={`/colleges/${college.slug}/courses/${p.slug}/${b.slug}`}
-                            className="rounded-full border border-aqua/20 bg-aqua-light px-3.5 py-1.5 text-xs font-semibold text-aqua-dark transition hover:border-aqua hover:bg-aqua/15"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-aqua/20 bg-aqua-light px-3.5 py-1.5 text-xs font-semibold text-aqua-dark transition hover:border-aqua hover:bg-aqua/15"
                           >
-                            {b.name} →
+                            {b.name}
+                            <ArrowRight className="h-3 w-3 shrink-0" />
                           </Link>
                         ))}
                       </div>
@@ -144,9 +145,10 @@ export function CourseExplorer({
                   )}
                   <Link
                     href={`/colleges/${college.slug}/courses/${p.slug}`}
-                    className="mt-4 inline-block rounded-full bg-navy px-5 py-2 text-xs font-bold text-white transition hover:bg-navy-dark"
+                    className="group mt-4 inline-flex items-center gap-1.5 rounded-full bg-navy px-5 py-2 text-xs font-bold text-white transition hover:bg-navy-dark"
                   >
-                    Full programme details — fees, eligibility, careers →
+                    Full programme details — fees, eligibility, careers
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 transition group-hover:translate-x-0.5" />
                   </Link>
                 </div>
               )}

@@ -3,7 +3,7 @@ import Image from "next/image";
 import { HERO_WASH } from "@/components/PageHero";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLink, MapPin, BadgeCheck, Camera } from "lucide-react";
+import { ArrowRight, ExternalLink, MapPin, BadgeCheck, Camera } from "lucide-react";
 import { COLLEGES, getCollege } from "@/data/colleges";
 import { getProgrammes, levelCounts } from "@/data/programmes";
 import { PhotoCard } from "@/components/PhotoCard";
@@ -264,9 +264,10 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
                   </div>
                   <Link
                     href={`/colleges/${c.slug}/courses`}
-                    className="mt-5 inline-block rounded-full bg-navy px-6 py-2.5 text-sm font-bold text-white shadow-card transition hover:-translate-y-0.5 hover:bg-navy-dark hover:shadow-lift"
+                    className="group mt-5 inline-flex items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-sm font-bold text-white shadow-card transition hover:-translate-y-0.5 hover:bg-navy-dark hover:shadow-lift"
                   >
-                    Explore all {ps.length} programmes, branches &amp; specialisations →
+                    Explore all {ps.length} programmes, branches &amp; specialisations
+                    <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-0.5" />
                   </Link>
                   {c.verification && !c.verification.programmesComplete && (
                     <p className="mt-4 rounded-xl2 border border-lime/40 bg-lime-light/60 p-3.5 text-xs leading-relaxed text-ink/70">

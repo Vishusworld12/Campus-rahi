@@ -276,7 +276,10 @@ export default function Home() {
               Fests, clubs, hackathons and freshers — we link each college&apos;s official
               Instagram and YouTube so you see genuine, recent campus media at the source.
             </p>
-            <Link href="/colleges" className="mt-4 inline-block text-sm font-bold text-lime hover:underline">Browse colleges →</Link>
+            <Link href="/colleges" className="group mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-lime">
+              <span className="group-hover:underline">Browse colleges</span>
+              <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" />
+            </Link>
           </div>
           <div className="rounded-3xl border border-line bg-white p-7">
             <h3 className="font-heading text-xl font-extrabold text-navy">Hostels & Facilities</h3>
@@ -284,7 +287,10 @@ export default function Home() {
               Room types, mess, security and verified hostel fees where published — e.g.
               Shivalik University hostels from ₹1,00,000/yr (official 2026-27 rate).
             </p>
-            <Link href="/colleges/shivalik-university#hostel" className="mt-4 inline-block text-sm font-bold text-navy hover:underline">See a hostel section →</Link>
+            <Link href="/colleges/shivalik-university#hostel" className="group mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-navy">
+              <span className="group-hover:underline">See a hostel section</span>
+              <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" />
+            </Link>
           </div>
           <div className="rounded-3xl bg-lime-light p-7">
             <h3 className="font-heading text-xl font-extrabold text-navy">Scholarships & Affordability</h3>
@@ -292,7 +298,10 @@ export default function Home() {
               Merit scholarships, Uttarakhand-domicile fee slabs, government scholarship
               portals and institutional awards — compare what education really costs.
             </p>
-            <Link href="/scholarships" className="mt-4 inline-block text-sm font-bold text-navy hover:underline">Explore scholarships →</Link>
+            <Link href="/scholarships" className="group mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-navy">
+              <span className="group-hover:underline">Explore scholarships</span>
+              <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" />
+            </Link>
           </div>
         </div>
       </section>

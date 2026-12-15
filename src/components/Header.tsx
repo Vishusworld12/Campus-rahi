@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X, Search, Bookmark, Compass, Scale, LayoutGrid, MapPin } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X, Search, Bookmark, Compass, Scale, LayoutGrid, MapPin } from "lucide-react";
 import { Logo } from "./Logo";
 import { WaGlyph } from "./WaGlyph";
 import { StreamIcon } from "./StreamIcon";
@@ -197,9 +197,10 @@ export function Header({ districtCounts = {} }: { districtCounts?: Record<string
               <Link
                 href="/courses"
                 onClick={() => setOpenMenu(null)}
-                className="mt-4 block rounded-full bg-navy px-4 py-2.5 text-center text-sm font-bold text-white transition hover:bg-navy-dark"
+                className="group mt-4 flex items-center justify-center gap-1.5 rounded-full bg-navy px-4 py-2.5 text-sm font-bold text-white transition hover:bg-navy-dark"
               >
-                View all courses →
+                View all courses
+                <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-0.5" />
               </Link>
             </div>
           </div>

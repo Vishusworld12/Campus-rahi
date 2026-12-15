@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MessageCircle } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { COLLEGES, getCollege } from "@/data/colleges";
 import { getProgrammes, getProgramme, getBranch } from "@/data/programmes";
 import { PageHero } from "@/components/PageHero";
@@ -115,8 +115,9 @@ export default async function BranchPage({ params }: { params: Params }) {
               <h2 className="font-heading text-xl font-extrabold tracking-tight text-navy">Other {p.name} branches here</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {siblings.map((x) => (
-                  <Link key={x.slug} href={`/colleges/${c.slug}/courses/${p.slug}/${x.slug}`} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-navy shadow-soft transition hover:border-aqua hover:text-aqua-dark">
-                    {x.name} →
+                  <Link key={x.slug} href={`/colleges/${c.slug}/courses/${p.slug}/${x.slug}`} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-navy shadow-soft transition hover:border-aqua hover:text-aqua-dark">
+                    {x.name}
+                    <ArrowRight className="h-3 w-3 shrink-0" />
                   </Link>
                 ))}
               </div>
