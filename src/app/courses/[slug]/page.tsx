@@ -5,6 +5,7 @@ import { COURSES, getCourse, collegesForCourse } from "@/data/courses";
 import { CollegeCard } from "@/components/CollegeCard";
 import { PageHero, SubHead } from "@/components/PageHero";
 import { WaContext } from "@/components/WaContext";
+import { StreamIcon } from "@/components/StreamIcon";
 import { waLink, waCourseMessage } from "@/lib/wa";
 
 export function generateStaticParams() {
@@ -36,8 +37,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         crumbLabel={c.name.split(" (")[0]}
         title={
           <span className="flex items-center gap-4">
-            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl2 bg-white/10 text-3xl" aria-hidden="true">
-              {c.emoji}
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl2 bg-white/10 text-lime">
+              <StreamIcon stream={c.stream} className="h-7 w-7" />
             </span>
             {c.name}
           </span>

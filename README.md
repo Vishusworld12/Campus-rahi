@@ -30,6 +30,11 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · lucide-r
 
 Fully statically generated — roughly 2,260 pages at build time.
 
+No emoji anywhere in the interface. Every glyph is an SVG icon, so it looks the
+same on every device and inherits the brand colours: lucide-react for general
+icons, `StreamIcon` for the sixteen disciplines, `WaGlyph` for the WhatsApp mark
+(lucide ships no brand marks).
+
 ## Getting started
 
 ```bash

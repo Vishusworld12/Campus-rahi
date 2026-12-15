@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { WaGlyph } from "./WaGlyph";
 import { SITE } from "@/lib/site";
 import { waLink } from "@/lib/wa";
 
@@ -36,7 +37,7 @@ export function SupportCard({ context }: { context?: string }) {
         rel="noopener noreferrer"
         className="mt-4 flex items-center justify-center gap-2 rounded-full bg-wa px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110"
       >
-        💬 Chat on WhatsApp
+        <WaGlyph /> Chat on WhatsApp
       </a>
       <p className="mt-2 text-center text-[0.65rem] text-muted">Free for students · text chat only</p>
     </aside>

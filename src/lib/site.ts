@@ -66,22 +66,22 @@ export const NAV = [
  * pull in the full COLLEGES / COURSES datasets.
  */
 export const COURSE_MENU = [
-  { slug: "engineering", label: "Engineering", emoji: "⚙️" },
-  { slug: "computer-applications", label: "Computer Applications", emoji: "💻" },
-  { slug: "management", label: "Management", emoji: "📊" },
-  { slug: "medical", label: "Medical", emoji: "🩺" },
-  { slug: "nursing", label: "Nursing & Paramedical", emoji: "🏥" },
-  { slug: "pharmacy", label: "Pharmacy", emoji: "💊" },
-  { slug: "agriculture", label: "Agriculture", emoji: "🌾" },
-  { slug: "law", label: "Law", emoji: "⚖️" },
-  { slug: "commerce", label: "Commerce", emoji: "🧾" },
-  { slug: "science", label: "Science", emoji: "🔬" },
-  { slug: "arts", label: "Arts & Humanities", emoji: "🎭" },
-  { slug: "hotel-management", label: "Hotel Management", emoji: "🍽️" },
-  { slug: "architecture", label: "Architecture", emoji: "📐" },
-  { slug: "education", label: "Education", emoji: "📚" },
-  { slug: "design", label: "Design", emoji: "🎨" },
-  { slug: "diploma", label: "Diploma & Polytechnic", emoji: "🔧" },
+  { slug: "engineering", label: "Engineering" },
+  { slug: "computer-applications", label: "Computer Applications" },
+  { slug: "management", label: "Management" },
+  { slug: "medical", label: "Medical" },
+  { slug: "nursing", label: "Nursing & Paramedical" },
+  { slug: "pharmacy", label: "Pharmacy" },
+  { slug: "agriculture", label: "Agriculture" },
+  { slug: "law", label: "Law" },
+  { slug: "commerce", label: "Commerce" },
+  { slug: "science", label: "Science" },
+  { slug: "arts", label: "Arts & Humanities" },
+  { slug: "hotel-management", label: "Hotel Management" },
+  { slug: "architecture", label: "Architecture" },
+  { slug: "education", label: "Education" },
+  { slug: "design", label: "Design" },
+  { slug: "diploma", label: "Diploma & Polytechnic" },
 ] as const;
 
 /** Districts that currently have at least one published private institution.

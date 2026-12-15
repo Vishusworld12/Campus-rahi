@@ -6,6 +6,7 @@ import { CollegeCard } from "@/components/CollegeCard";
 import { SupportCard } from "@/components/SupportCard";
 import { Faq } from "@/components/Faq";
 import { PhotoCard } from "@/components/PhotoCard";
+import { StreamIcon } from "@/components/StreamIcon";
 import { COLLEGES, FEATURED, coverage } from "@/data/colleges";
 import { getProgrammes } from "@/data/programmes";
 import { COURSES } from "@/data/courses";
@@ -102,7 +103,9 @@ export default function Home() {
               href={`/courses/${c.slug}`}
               className="group flex items-center gap-3 rounded-2xl border border-line bg-white p-4 transition hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-card"
             >
-              <span className="text-2xl" aria-hidden="true">{c.emoji}</span>
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-aqua-light text-navy transition group-hover:bg-lime-light">
+                <StreamIcon stream={c.stream} className="h-5 w-5" />
+              </span>
               <span>
                 <span className="block font-heading text-sm font-bold text-navy group-hover:underline">{c.name.split(" (")[0]}</span>
                 <span className="block text-[0.68rem] text-muted">{c.duration.split(",")[0]}</span>

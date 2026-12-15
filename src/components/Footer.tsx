@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { WaGlyph } from "./WaGlyph";
 import { SITE } from "@/lib/site";
 import { waLink } from "@/lib/wa";
 
@@ -23,7 +24,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="mt-5 inline-flex items-center gap-2 rounded-full bg-wa px-4 py-2 text-sm font-bold text-white transition hover:brightness-110"
           >
-            💬 WhatsApp Support
+            <WaGlyph /> WhatsApp Support
           </a>
         </div>
 

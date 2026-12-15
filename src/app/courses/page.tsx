@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import { COURSES, collegesForCourse } from "@/data/courses";
 import { PageHero } from "@/components/PageHero";
+import { StreamIcon } from "@/components/StreamIcon";
 
 export const metadata: Metadata = {
   title: "Explore Courses in Uttarakhand",
@@ -41,8 +42,8 @@ export default function CoursesPage() {
                 href={`/courses/${c.slug}`}
                 className="group flex flex-col rounded-xl2 border border-line bg-white p-5 shadow-soft transition hover:-translate-y-1 hover:border-aqua/40 hover:shadow-lift"
               >
-                <span className="grid h-12 w-12 place-items-center rounded-xl2 bg-aqua-light text-2xl transition group-hover:bg-lime-light" aria-hidden="true">
-                  {c.emoji}
+                <span className="grid h-12 w-12 place-items-center rounded-xl2 bg-aqua-light text-navy transition group-hover:bg-lime-light">
+                  <StreamIcon stream={c.stream} className="h-6 w-6" />
                 </span>
                 <h2 className="mt-3 font-heading text-base font-bold text-navy group-hover:text-aqua-dark">{c.name}</h2>
                 <p className="mt-1 line-clamp-2 flex-1 text-sm leading-relaxed text-muted">{c.blurb}</p>
