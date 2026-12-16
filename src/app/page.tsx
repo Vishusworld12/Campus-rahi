@@ -32,6 +32,11 @@ export default function Home() {
     (t, c) => t + getProgrammes(c.slug).reduce((m, pr) => m + pr.branches.length, 0), 0);
   const districtsCovered = dist.filter((d) => d.colleges.length > 0).length;
 
+  // Verified photographs of the promoted university, pulled from its own entry
+  // so the homepage can never show a picture the college page does not.
+  const featuredHostel = FEATURED.gallery?.find((p) => p.slot === "hostel");
+  const featuredFest = FEATURED.gallery?.find((p) => p.slot === "campus-life");
+
   return (
     <>
       {/* 2. Hero */}
@@ -153,8 +158,24 @@ export default function Home() {
               </div>
             </div>
             <div className="flex flex-col gap-4">
-              <PhotoCard title="Hostels & Mess" sourceLabel="official hostel page" sourceUrl="https://sudoon.ac.in/campus-life/hostel" />
-              <PhotoCard title="ShivaTech Fest & Clubs" sourceLabel="official Instagram" sourceUrl={FEATURED.socials.instagram!} />
+              <PhotoCard
+                title={featuredHostel?.caption ?? "Hostels & Mess"}
+                sourceLabel="official hostel page"
+                sourceUrl="https://sudoon.ac.in/campus-life/hostel"
+                src={featuredHostel?.src}
+                alt={featuredHostel?.alt}
+                credit={featuredHostel?.credit}
+                creditUrl={featuredHostel?.creditUrl}
+              />
+              <PhotoCard
+                title={featuredFest?.caption ?? "Fests & Clubs"}
+                sourceLabel={featuredFest ? "official website" : "official Instagram"}
+                sourceUrl={featuredFest?.creditUrl ?? FEATURED.socials.instagram!}
+                src={featuredFest?.src}
+                alt={featuredFest?.alt}
+                credit={featuredFest?.credit}
+                creditUrl={featuredFest?.creditUrl}
+              />
             </div>
           </div>
         </div>

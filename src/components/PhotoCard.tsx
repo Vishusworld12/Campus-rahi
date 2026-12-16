@@ -68,17 +68,21 @@ export function PhotoCard({
           sizes="(max-width: 768px) 100vw, 400px"
           className="object-cover"
         />
-        {credit && (
-          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-2 pt-6 text-[0.6rem] text-white/90">
-            {creditUrl ? (
-              <a href={creditUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
-                {credit}
-              </a>
-            ) : (
-              credit
-            )}
-          </figcaption>
-        )}
+        {/* The slot's own label, so a photograph is never unexplained. */}
+        <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-3 pb-2.5 pt-8 text-white">
+          <span className="block text-xs font-bold leading-tight">{title}</span>
+          {credit && (
+            <span className="mt-0.5 block text-[0.6rem] text-white/80">
+              {creditUrl ? (
+                <a href={creditUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
+                  {credit}
+                </a>
+              ) : (
+                credit
+              )}
+            </span>
+          )}
+        </figcaption>
       </figure>
     );
   }

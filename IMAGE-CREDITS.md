@@ -42,6 +42,36 @@ Copyright remains with each institution; credited and linked on the image, remov
 | Tulas University, Dehradun (formerly Tula's Institute) | `public/images/colleges/tulas-university.jpg` | [tulas.edu.in](https://tulas.edu.in/infrastructure) |
 | Uttaranchal University | `public/images/colleges/uttaranchal-university.jpg` | [uudoon.in](https://uudoon.in/student-services/hostels) |
 
+### Shivalik University — interior and campus-life set
+
+Nine photographs from the university's own site, each tagged with the part of
+the page it illustrates so a hostel room is never captioned as a laboratory.
+All were opened and checked: every frame shows Shivalik signage, livery or
+uniforms, which is how they were told apart from the generic marketing stock
+that also appears on the site. The banner graphics on the same pages — the ones
+quoting salary packages and naming individual students — are deliberately not
+used: an image is not a source for a claim.
+
+| Slot on the page | File | Shown as | Source page |
+|---|---|---|---|
+| Campus & Buildings | `campus-main-block.jpg` | Main academic block | [aboutus/overview](https://sudoon.ac.in/aboutus/overview) |
+| Labs & Classrooms | `pharmacy-lab.jpg` | Pharmaceutical sciences lab | [school-of-pharmaceutical-sciences](https://sudoon.ac.in/school-of-pharmaceutical-sciences) |
+| Student Life | `shivafest-cultural-night.jpg` | ShivaFest cultural night | [campus-life](https://sudoon.ac.in/campus-life) |
+| Infrastructure & Facilities | `central-library.jpg` | APJ Abdul Kalam Central Library | [campus-facilities](https://sudoon.ac.in/campus-life/campus-facilities) |
+| Infrastructure & Facilities | `campus-buses.jpg` | Campus bus fleet | [transportation-facilities](https://sudoon.ac.in/campus-life/transportation-facilities) |
+| Infrastructure & Facilities | `agriculture-polyhouse.jpg` | Agriculture polyhouse | [school-of-agricultural-studies](https://sudoon.ac.in/school-of-agricultural-studies) |
+| Hostel | `hostel-room.jpg` | Hostel room | [campus-life/hostel](https://sudoon.ac.in/campus-life/hostel) |
+| Hostel | `mess-dining-hall.jpg` | Mess & dining hall | [campus-facilities](https://sudoon.ac.in/campus-life/campus-facilities) |
+| Campus Life | `fest-main-stage.jpg` | Annual fest main stage | [campus-life](https://sudoon.ac.in/campus-life) |
+
+All nine live under `public/images/colleges/shivalik-university/`. Shivalik
+University holds the copyright; they are credited and linked on every frame and
+come down on request. The hero photograph at the top of the Shivalik page is a
+separate, freely licensed image and is listed in the next table. The same nine
+also drive the featured-university carousel on the home page, read straight
+from this entry so the two can never disagree.
+
+
 ## Campus photography — freely licensed
 
 Each licence was verified on the Wikimedia Commons file page listed, and the

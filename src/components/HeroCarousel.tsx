@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Camera, ExternalLink, MapPin } from "lucide-react";
@@ -7,19 +8,44 @@ import { FEATURED } from "@/data/colleges";
 
 /**
  * Featured-university hero media card.
- * Photo policy: only genuine, authorised Shivalik photographs may appear here.
- * Until reuse authorisation is confirmed, each slide is an honest labelled
- * placeholder linking to the exact official media source for that category.
- * To go live with real photos, drop files into /public/images/shivalik/ and
- * add an `img` field to the slides below.
+ *
+ * Photo policy: only genuine photographs of this university may appear here.
+ * The slides are built from its own verified gallery, so this card can never
+ * show an image the college page does not — and the credit travels with the
+ * frame, because these come from the university's own website and the
+ * copyright stays theirs.
+ *
+ * With no verified photograph the card falls back to labelled placeholders
+ * that link to the exact official media source for each category. That is the
+ * honest state, not a broken one, so it is kept rather than deleted.
  */
-const SLIDES = [
+type Slide = {
+  title: string;
+  source: string;
+  url: string;
+  src?: string;
+  alt?: string;
+  credit?: string;
+};
+
+const FALLBACK_SLIDES: Slide[] = [
   { title: "Main Campus — Shimla Road, Dehradun", source: "Official website", url: "https://sudoon.ac.in/" },
   { title: "Laboratories & Smart Classrooms", source: "Official school pages", url: "https://sudoon.ac.in/school-of-engineering" },
   { title: "Hostels & Student Living", source: "Official hostel page", url: "https://sudoon.ac.in/campus-life/hostel" },
   { title: "Campus Life & ShivaTech Fest", source: "Official Instagram", url: "https://www.instagram.com/shivalikuniversitydehradun/" },
   { title: "Agriculture Farms & Polyhouse", source: "Official agriculture page", url: "https://sudoon.ac.in/school-of-agricultural-studies" },
 ];
+
+const PHOTO_SLIDES: Slide[] = (FEATURED.gallery ?? []).map((p) => ({
+  title: p.caption ?? FEATURED.shortName,
+  source: "Official website",
+  url: p.creditUrl ?? FEATURED.website,
+  src: p.src,
+  alt: p.alt,
+  credit: p.credit,
+}));
+
+const SLIDES: Slide[] = PHOTO_SLIDES.length ? PHOTO_SLIDES : FALLBACK_SLIDES;
 
 export function HeroCarousel() {
   const [i, setI] = useState(0);
@@ -28,40 +54,59 @@ export function HeroCarousel() {
 
   return (
     <div className="overflow-hidden rounded-3xl border border-white/10 bg-white shadow-2xl">
-      <div className="relative flex min-h-72 flex-col items-center justify-center gap-3 bg-gradient-to-br from-navy-dark via-navy to-[#16407a] p-8 text-center text-white">
-        <span className="absolute left-4 top-4 rounded-full bg-lime px-3 py-1 text-[0.65rem] font-extrabold uppercase tracking-wider text-navy">
+      <div className="relative flex min-h-72 flex-col items-center justify-center gap-3 overflow-hidden bg-gradient-to-br from-navy-dark via-navy to-[#16407a] p-8 text-center text-white">
+        {s.src && (
+          <>
+            <Image
+              src={s.src}
+              alt={s.alt ?? s.title}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 460px"
+              className="object-cover"
+            />
+            {/* Scrim: the caption and arrows sit on top, so the frame has to stay readable. */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-navy-dark/90 via-navy-dark/35 to-navy-dark/55"
+            />
+          </>
+        )}
+        <span className="absolute left-4 top-4 z-10 rounded-full bg-lime px-3 py-1 text-[0.65rem] font-extrabold uppercase tracking-wider text-navy">
           Featured University · Promoted
         </span>
-        <span className="absolute right-4 top-4 rounded-full bg-black/35 px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-wider text-lime">
-          Awaiting authorised photo
-        </span>
+        {!s.src && (
+          <span className="absolute right-4 top-4 rounded-full bg-black/35 px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-wider text-lime">
+            Awaiting authorised photo
+          </span>
+        )}
 
-        <Camera className="h-8 w-8 text-lime" aria-hidden="true" />
-        <p className="font-heading text-lg font-bold">{s.title}</p>
+        {!s.src && <Camera className="h-8 w-8 text-lime" aria-hidden="true" />}
+        <p className={`font-heading text-lg font-bold ${s.src ? "relative mt-auto" : ""}`}>{s.title}</p>
         <a
           href={s.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-lime underline-offset-2 hover:underline"
+          className={`inline-flex items-center gap-1 text-xs font-semibold text-lime underline-offset-2 hover:underline ${s.src ? "relative mb-5" : ""}`}
         >
-          See real photos: {s.source} <ExternalLink className="h-3 w-3" />
+          {s.src ? s.credit ?? s.source : `See real photos: ${s.source}`} <ExternalLink className="h-3 w-3" />
         </a>
 
         <button
           onClick={() => go(-1)}
           aria-label="Previous slide"
-          className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2 transition hover:bg-white/25"
+          className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/35 p-2 backdrop-blur-sm transition hover:bg-black/55"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
         <button
           onClick={() => go(1)}
           aria-label="Next slide"
-          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2 transition hover:bg-white/25"
+          className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/35 p-2 backdrop-blur-sm transition hover:bg-black/55"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
-        <div className="absolute bottom-3 flex gap-1.5" role="tablist" aria-label="Slides">
+        <div className="absolute bottom-3 z-10 flex gap-1.5" role="tablist" aria-label="Slides">
           {SLIDES.map((_, d) => (
             <button
               key={d}

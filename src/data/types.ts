@@ -70,6 +70,21 @@ export interface Programme {
  * licence asks for attribution, and `licence`/`sourcePage` record the proof.
  * Photographs are never substituted from another institution.
  */
+/**
+ * Where on the college page a photograph belongs.
+ *
+ * The page has six places that can carry imagery; a photograph is tagged with
+ * the one it actually depicts, so a hostel room never ends up captioned as a
+ * laboratory. Anything untagged is treated as "campus".
+ */
+export type PhotoSlot =
+  | "campus"
+  | "academics"
+  | "student-life"
+  | "facilities"
+  | "hostel"
+  | "campus-life";
+
 export interface CollegePhoto {
   /** Local path under /public — we archive a copy rather than hotlinking. */
   src: string;
@@ -92,6 +107,10 @@ export interface CollegePhoto {
     | "Institution website";
   /** The page the licence was read from. */
   sourcePage: string;
+  /** Which part of the college page this illustrates. Defaults to "campus". */
+  slot?: PhotoSlot;
+  /** Short label shown under the image, e.g. "Hostel room". */
+  caption?: string;
 }
 
 export interface College {
@@ -116,6 +135,12 @@ export interface College {
   galleryUrl?: string;
   /** Published only where the licence or an authorisation has been verified. */
   photo?: CollegePhoto;
+  /**
+   * Further photographs of this same institution, each tagged with the section
+   * it belongs to. Same licence rules as `photo` — no stock, no AI, and never
+   * an image of a different campus.
+   */
+  gallery?: CollegePhoto[];
   socials: Partial<Record<"instagram" | "facebook" | "linkedin" | "youtube" | "x", string>>;
   streams: Stream[];
   feesNote?: string;

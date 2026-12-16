@@ -95,7 +95,7 @@ Built as a static export and served from Cloudflare Pages. Domain, hosting and D
 
 Tracked honestly rather than hidden — see each institution's `dataGaps` and `verification` fields:
 
-- 21 of 23 institutions have a campus photograph; 2 have none we could verify (listed in [IMAGE-CREDITS.md](IMAGE-CREDITS.md)). Website-sourced images remain the institutions' copyright and are used with credit and a link back, pending written permission — ready-to-send request messages are in [PHOTO-PERMISSION-TEMPLATE.md](PHOTO-PERMISSION-TEMPLATE.md).
+- 21 of 23 institutions have a campus photograph; 2 have none we could verify (listed in [IMAGE-CREDITS.md](IMAGE-CREDITS.md)). Only Shivalik University has a full interior set — nine photographs covering labs, library, hostel, mess, transport and fests — so the other 22 college pages still show placeholder panels in their Labs and Student Life slots. Website-sourced images remain the institutions' copyright and are used with credit and a link back, pending written permission — ready-to-send request messages are in [PHOTO-PERMISSION-TEMPLATE.md](PHOTO-PERMISSION-TEMPLATE.md).
 - Several institutions publish no fee figures openly, or publish them only as images/PDFs.
 - NAAC grades claimed by some institutions are not verified against the NAAC database and are labelled as claims.
 - The nine hill districts have no publishable verified private institution yet; those pages show an honest empty state.

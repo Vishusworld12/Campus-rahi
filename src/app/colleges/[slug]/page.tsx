@@ -6,7 +6,9 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ExternalLink, MapPin, BadgeCheck, Camera } from "lucide-react";
 import { COLLEGES, getCollege } from "@/data/colleges";
 import { getProgrammes, levelCounts } from "@/data/programmes";
+import type { PhotoSlot } from "@/data/types";
 import { PhotoCard } from "@/components/PhotoCard";
+import { PhotoStrip } from "@/components/PhotoStrip";
 import { SupportCard } from "@/components/SupportCard";
 import { WaContext } from "@/components/WaContext";
 import { CollegeActions } from "./actions";
@@ -62,6 +64,13 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
     address: { "@type": "PostalAddress", addressLocality: c.city, addressRegion: "Uttarakhand", addressCountry: "IN" },
     sameAs: Object.values(c.socials),
   };
+
+  /** Verified photographs for one section; "campus" is the default bucket. */
+  const inSlot = (slot: PhotoSlot) => (c.gallery ?? []).filter((p) => (p.slot ?? "campus") === slot);
+  const campusShot = inSlot("campus")[0] ?? c.photo;
+  const academicsShot = inSlot("academics")[0];
+  const studentLifeShot = inSlot("student-life")[0];
+  const photoCount = (c.gallery?.length ?? 0) + (c.photo ? 1 : 0);
 
   const socialEntries = Object.entries(c.socials) as [string, string][];
   const socialIcon: Record<string, React.ReactNode> = {
@@ -193,19 +202,31 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
             {/* Gallery — authorised media only */}
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               <PhotoCard
-                title={c.photo ? c.shortName : "Campus & Buildings"}
+                title={campusShot ? c.shortName : "Campus & Buildings"}
                 sourceLabel={c.galleryUrl ? "official gallery" : "official website"}
                 sourceUrl={c.galleryUrl ?? c.website}
-                src={c.photo?.src}
-                alt={c.photo?.alt}
-                credit={c.photo?.credit}
-                creditUrl={c.photo?.creditUrl}
+                src={campusShot?.src}
+                alt={campusShot?.alt}
+                credit={campusShot?.credit}
+                creditUrl={campusShot?.creditUrl}
               />
-              <PhotoCard title="Labs & Classrooms" sourceLabel="official website" sourceUrl={c.website} />
               <PhotoCard
-                title="Student Life"
+                title={academicsShot?.caption ?? "Labs & Classrooms"}
+                sourceLabel="official website"
+                sourceUrl={c.website}
+                src={academicsShot?.src}
+                alt={academicsShot?.alt}
+                credit={academicsShot?.credit}
+                creditUrl={academicsShot?.creditUrl}
+              />
+              <PhotoCard
+                title={studentLifeShot?.caption ?? "Student Life"}
                 sourceLabel={c.socials.instagram ? "official Instagram" : "official website"}
                 sourceUrl={c.socials.instagram ?? c.website}
+                src={studentLifeShot?.src}
+                alt={studentLifeShot?.alt}
+                credit={studentLifeShot?.credit}
+                creditUrl={studentLifeShot?.creditUrl}
               />
             </div>
             <p className="mt-3 text-xs leading-relaxed text-muted">
@@ -214,9 +235,9 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
               is credited on every image: either a free licence (CC0 / CC BY / CC BY-SA), or the
               institution&apos;s own official website, in which case copyright remains theirs and we remove
               the image on request.{" "}
-              {c.photo
-                ? `The photograph above is published under ${c.photo.licence} and archived with its licence page.`
-                : "No such photograph is available for this institution yet, so the panels below link to its official media instead."}
+              {photoCount > 0
+                ? `${photoCount} photograph${photoCount === 1 ? "" : "s"} of this institution ${photoCount === 1 ? "is" : "are"} published on this page, each archived with the page it came from.`
+                : "No such photograph is available for this institution yet, so the panels above link to its official media instead."}
             </p>
           </section>
 
@@ -353,6 +374,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
                 </li>
               ))}
             </ul>
+            <PhotoStrip photos={inSlot("facilities")} />
           </section>
 
           {/* Hostel */}
@@ -362,6 +384,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
               <div className="mt-4 rounded-xl2 border border-line bg-white p-5 shadow-soft">
                 {c.hostel.fees && <p className="font-heading text-lg font-extrabold text-navy">{c.hostel.fees}</p>}
                 <p className="mt-2 text-sm leading-relaxed text-ink/85">{c.hostel.detail}</p>
+                <PhotoStrip photos={inSlot("hostel")} />
               </div>
             ) : (
               <p className="mt-3 text-sm text-muted">Hostel availability not verified for this institution.</p>
@@ -383,6 +406,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
                 student activities — campus-life details will be added as they&apos;re verified.
               </p>
             )}
+            <PhotoStrip photos={inSlot("campus-life")} />
             {c.socials.instagram && (
               <a href={c.socials.instagram} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-xs font-bold text-navy shadow-soft transition hover:border-aqua hover:text-aqua-dark">
                 <Camera className="h-3.5 w-3.5" /> Recent highlights on official Instagram <ExternalLink className="h-3 w-3" />
